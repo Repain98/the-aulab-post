@@ -19,8 +19,6 @@
     {{ $slot }}
 </div>
 
-</body>
-
-
 <x-footer/>
+</body>
 </html>

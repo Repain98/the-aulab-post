@@ -7,4 +7,14 @@ class PublicController extends Controller
     {
         return view('welcome');
     }
+
+    public function login()
+    {
+        return view('auth.login');
+    }
+
+    public function register()
+    {
+        return view('auth.register');
+    }
 }

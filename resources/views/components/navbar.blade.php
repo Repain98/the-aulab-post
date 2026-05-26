@@ -17,6 +17,9 @@
                            aria-expanded="false">Ciao {{ Auth::user()->name }}
                         </a>
                         <ul class="dropdown-menu">
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('article.create') }}">Inserisci un articolo</a>
+                            </li>
                             <li>
                                 <a class="dropdown-item" href="#"
                                    onclick="event.preventDefault(); document.querySelector('#form-logout').submit();">Logout

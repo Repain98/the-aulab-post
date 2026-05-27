@@ -1,5 +1,5 @@
 <x-layout>
-    <div class="container-fluid p-5 bg-secondary-subtle text-center">
+    <div class="container-fluid small-hero">
         <div class="row justify-content-center">
             <div class="col-12">
                 <h1 class="display-1">Inserisci un articolo</h1>
@@ -9,7 +9,7 @@
     <div class="container my-5">
         <div class="row justify-content-center">
             <div class="col-12 col-md-8">
-                <form action="{{ route('article.store') }}" method="post" class="card p-5 shadow"
+                <form action="{{ route('article.store') }}" method="post" class="custom-form"
                       enctype="multipart/form-data">
                     @csrf
                     <div class="mb-3">
@@ -54,8 +54,8 @@
                         <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
-                    <div class="mt-3 d-flex justify-content-center flex-column align-items-center">
-                        <button type="submit" class="btn btn-outline-secondary">Inserisci articolo</button>
+                    <div class="mt-5 d-flex justify-content-center flex-column align-items-center">
+                        <button type="submit" class="btn btn-custom">Inserisci articolo</button>
                         <a href="{{ route('homepage') }}" class="text-secondary mt-2">Torna alla home</a>
                     </div>
                 </form>

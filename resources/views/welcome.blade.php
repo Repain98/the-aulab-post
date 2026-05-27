@@ -1,40 +1,80 @@
 <x-layout>
-    <div class="container-fluid p—5 bg—secondary—subtle text-center">
-        <div class="row justify-content-center">
-            <div class="col-12">
-                <h1 class="display-1">The Aulab Post</h1>
+
+    <header class="hero-section">
+        <div class="container h-100">
+            <div class="row h-100 justify-content-center align-items-center text-center">
+                <div class="col-12 col-lg-8">
+
+                    <h1 class="hero-title">
+                        The Aulab Post
+                    </h1>
+
+                    <p class="hero-subtitle mt-4">
+                        Tecnologia, sport, politica, intrattenimento e cultura
+                        raccontati con stile moderno.
+                    </p>
+                </div>
             </div>
         </div>
-    </div>
+    </header>
+
     @if(session('message'))
-        <div class="alert alert-success">
-            {{ session ('message') }}
+        <div class="container mt-4">
+            <div class="alert alert-success">
+                {{ session('message') }}
+            </div>
         </div>
     @endif
 
-    {{--    CARDS--}}
-    <div class="container my-5">
-        <div class="row justify-content-evenly">
+    <section class="container my-5">
+
+        <h2 class="section-title">
+            Ultimi articoli
+        </h2>
+
+        <div class="row g-4">
             @foreach ($articles as $article)
-                <div class="col-12 col-md-3">
-                    <div class="card" style="width: 18rem;">
-                        <img src="{{ Storage::url($article->image) }}" class="card-img-top"
-                             alt="Immagine dell'articolo: {{ $article->title }}">
-                        <div class="card-body">
-                            <h5 class="card-title">{{ $article->title }}</h5>
-                            <p class="card-subtitle">{{ $article->subtitle }}</p>
-                            <p class="small text-muted">Categoria:
-                                <a href="#" class="text-capitalize text-muted">{{ $article->category->name }}</a>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="article-card d-flex flex-column h-100">
+
+                        <img
+                            src="{{ Storage::url($article->image) }}"
+                            class="article-image"
+                            alt="{{ $article->title }}"
+                        >
+
+                        <div class="card-body d-flex flex-column h-100">
+
+                            <div class="mb-3">
+                                <span class="category-badge text-capitalize">
+                                    {{ $article->category->name }}
+                                </span>
+                            </div>
+
+                            <h3 class="article-title">
+                                {{ $article->title }}
+                            </h3>
+
+                            <p class="article-subtitle">
+                                {{ $article->subtitle }}
                             </p>
-                        </div>
-                        <div class="card-footer d-flex justify-content-between align-items-center">
-                            <p>Redatto il {{ $article->created_at->format('d/m/Y') }}<br>da {{ $article->user->name }}
-                            </p>
-                            <a href="#" class="btn btn-outline-secondary">Leggi</a>
+
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+
+                                <p class="article-meta mb-0">
+                                    {{ $article->created_at->format('d/m/Y') }}
+                                    •
+                                    {{ $article->user->name }}
+                                </p>
+
+                                <a href="#" class="btn btn-custom">
+                                    Leggi
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
             @endforeach
         </div>
-    </div>
+    </section>
 </x-layout>

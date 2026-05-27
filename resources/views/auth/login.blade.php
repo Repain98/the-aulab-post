@@ -1,5 +1,5 @@
 <x-layout>
-    <div class="container-fluid p-5 bg-secondary-subtle text-center">
+    <div class="container-fluid small-hero">
         <div class="row justify-content-center">
             <div class="col-12">
                 <h1 class="display-1">Accedi</h1>
@@ -10,7 +10,7 @@
     <div class="container my-5">
         <div class="row justify-content-center">
             <div class="col-12 col-md-8">
-                <form action="{{ route('login') }}" method="POST" class="card p-5 shadow">
+                <form action="{{ route('login') }}" method="POST" class="custom-form">
                     @csrf
                     <div class="mb-3">
                         <label for="email" class="form-label">Email</label>
@@ -30,8 +30,8 @@
                         @enderror
                     </div>
 
-                    <div class="mb-3 d-flex justify-content-center flex-column align-items-center">
-                        <button type="submit" class="btn btn-outline-secondary">Accedi</button>
+                    <div class="mt-5 d-flex justify-content-center flex-column align-items-center">
+                        <button type="submit" class="btn btn-custom">Accedi</button>
                         <p class="mt-2">Non sei registrato?
                             <a href="{{ route('register') }}" class="text-secondary">Clicca qui</a>
                         </p>

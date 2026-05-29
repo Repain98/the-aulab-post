@@ -2,14 +2,12 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
+#[Fillable(['title', 'subtitle', 'body', 'image', 'user_id', 'category_id'])]
 class Article extends Model
 {
-    protected $fillable = [
-        'title', 'subtitle', 'body', 'image', 'user_id', 'category_id'
-    ];
-
     public function user()
     {
         return $this->belongsTo(User::class);

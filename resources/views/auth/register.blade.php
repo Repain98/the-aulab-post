@@ -1,5 +1,5 @@
 <x-layout>
-    <div class="container-fluid small-hero">
+    <div class="container-fluid small-hero auth-hero">
         <div class="row justify-content-center">
             <div class="col-12">
                 <h1 class="display-1">Registrati</h1>
@@ -14,32 +14,35 @@
                     @csrf
                     <div class="mb-3">
                         <label for="name" class="form-label">Nome utente</label>
-                        <input type="text" class="form-control" id="name" name="name" value="{{ old('name') }}">
+                        <input type="text" class="form-control" id="name" name="name" value="{{ old('name') }}"
+                               placeholder="Scegli un nome utente">
 
                         @error('name')
-                        <span class="text-danger">{{ $message }}</span>
+                        <div class="alert alert-danger py-2 mt-1 mb-0">{{ $message }}</div>
                         @enderror
                     </div>
                     <div class="mb-3">
                         <label for="email" class="form-label">Email</label>
-                        <input type="email" class="form-control" id="email" name="email" value="{{ old('email') }}">
+                        <input type="email" class="form-control" id="email" name="email" value="{{ old('email') }}"
+                               placeholder="Inserisci la tua email">
 
                         @error('email')
-                        <span class="text-danger">{{$message}}</span>
+                        <div class="alert alert-danger py-2 mt-1 mb-0">{{ $message }}</div>
                         @enderror
                     </div>
                     <div class="mb-3">
                         <label for="password" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="password" name="password">
+                        <input type="password" class="form-control" id="password" name="password"
+                               placeholder="Crea una password">
 
                         @error('password')
-                        <span class="text-danger">{{$message}}</span>
+                        <div class="alert alert-danger py-2 mt-1 mb-0">{{ $message }}</div>
                         @enderror
                     </div>
                     <div class="mb-3">
                         <label for="password_confirmation" class="form-label">Conferma password</label>
                         <input type="password" class="form-control" id="password_confirmation"
-                               name="password_confirmation">
+                               name="password_confirmation" placeholder="Conferma la password">
                     </div>
                     <div class="mt-5 d-flex justify-content-center flex-column align-items-center">
                         <button type="submit" class="btn btn-custom">Registrati</button>

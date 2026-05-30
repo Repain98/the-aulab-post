@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Models\Category;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -15,7 +16,7 @@ class ArticleController extends Controller implements HasMiddleware
     public static function middleware()
     {
         return [
-            new Middleware('auth', except: ['index', 'show']),
+            new Middleware('auth', except: ['index', 'show', 'byCategory', 'byUser']),
         ];
     }
 
@@ -36,6 +37,15 @@ class ArticleController extends Controller implements HasMiddleware
     {
         $articles = $category->articles()->orderBy('created_at', 'desc')->get();
         return view('articles.by-category', compact('category', 'articles'));
+    }
+
+    /**
+     * Mostra gli articoli filtrati per redattore.
+     */
+    public function byUser(User $user)
+    {
+        $articles = $user->articles()->orderBy('created_at', 'desc')->get();
+        return view('articles.by-user', compact('user', 'articles'));
     }
 
     /**

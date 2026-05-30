@@ -38,7 +38,7 @@
             <div class="d-flex align-items-center gap-3">
 
                 @guest
-                    <a href="{{ route('login') }}" class="nav-link">
+                    <a href="{{ route('login') }}" class="nav-link text-light">
                         Accedi
                     </a>
 

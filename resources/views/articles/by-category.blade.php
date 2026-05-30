@@ -46,7 +46,8 @@
                                 <p class="article-meta d-flex align-items-center flex-wrap mb-0">
                                     {{ $article->created_at->format('d/m/Y') }}
                                     •
-                                    {{ $article->user->name }}
+                                    <a href="{{ route('articles.byUser', $article->user) }}"
+                                       class="text-light">{{ $article->user->name }}</a>
                                 </p>
 
                                 <a href="{{ route('articles.show', $article) }}" class="btn btn-custom">Leggi</a>

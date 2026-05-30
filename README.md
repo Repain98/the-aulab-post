@@ -23,19 +23,19 @@ Piattaforma di news/blog sviluppata con Laravel 13 e Bootstrap 5.
 - Nella home, solo gli articoli più recenti
 - In home e index, ordine dal più recente al più vecchio
 - Pagina dettaglio per ogni articolo
-- Click per ricerca per categoria `in sviluppo`
-- Click per ricerca per scrittore `in sviluppo`
+- Click per ricerca per categoria
+- Click per ricerca per scrittore
 
 ## Prossime Funzionalità
 
 ### User Story 3 — Admin, Revisor e Writer
 
-- Tre nuovi ruoli: Admin, Revisor, Writer
-- Un utente registrato richiede di entrare a far parte del team tramite un form di "lavora con noi"
-- Creazione di una dashboard per il proprietario della piattaforma per poter gestire le richieste
-- Gli utenti revisori avranno una sezione a loro dedicata con tutti gli articoli da revisionare
-- Bottone accetta articolo
-- Bottone rifiuta articolo
+- Tre nuovi ruoli: Admin, Revisor, Writer `in sviluppo`
+- Un utente registrato richiede di entrare a far parte del team tramite un form di "lavora con noi" `in sviluppo`
+- Creazione di una dashboard per il proprietario della piattaforma per poter gestire le richieste `in sviluppo`
+- Gli utenti revisori avranno una sezione a loro dedicata con tutti gli articoli da revisionare `in sviluppo`
+- Bottone accetta articolo `in sviluppo`
+- Bottone rifiuta articolo `in sviluppo`
 
 ### User Story 4 — Ricerca Full-Text
 

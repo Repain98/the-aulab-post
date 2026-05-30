@@ -32,7 +32,8 @@
 
                         <span>{{ $article->created_at->format('d/m/Y') }}</span>
 
-                        <span>• {{ $article->user->name }}</span>
+                        <span>• <a href="{{ route('articles.byUser', $article->user) }}"
+                                      class="text-light">{{ $article->user->name }}</a></span>
                     </div>
                 </div>
             </div>

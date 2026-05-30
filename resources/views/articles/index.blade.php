@@ -4,40 +4,35 @@
          style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=2070'); background-size: cover; background-position: center;">
         <div class="row justify-content-center">
             <div class="col-12">
+
                 <h1 class="display-1">Tutti gli articoli</h1>
+
                 <p class="hero-subtitle mx-auto">Esplora tutte le categorie e resta aggiornato.</p>
             </div>
         </div>
     </div>
 
     <section class="container my-5">
-
         <div class="row g-4">
+
             @forelse ($articles as $article)
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="article-card d-flex flex-column h-100">
 
-                        <img
-                            src="{{ Storage::url($article->image) }}"
-                            class="article-image w-100 object-fit-cover"
-                            alt="{{ $article->title }}"
-                        >
+                        <img src="{{ Storage::url($article->image) }}" class="article-image w-100 object-fit-cover"
+                             alt="{{ $article->title }}">
 
                         <div class="card-body d-flex flex-column h-100 p-4">
 
                             <div class="mb-3">
-                                <span class="category-badge text-capitalize">
-                                    {{ $article->category->name }}
-                                </span>
+                                <a href="{{ route('articles.byCategory', $article->category) }}"
+                                   class="category-badge text-capitalize d-inline-block">{{ $article->category->name }}
+                                </a>
                             </div>
 
-                            <h3 class="article-title">
-                                {{ $article->title }}
-                            </h3>
+                            <h3 class="article-title">{{ $article->title }}</h3>
 
-                            <p class="article-subtitle">
-                                {{ $article->subtitle }}
-                            </p>
+                            <p class="article-subtitle">{{ $article->subtitle }}</p>
 
                             <div class="mt-auto d-flex justify-content-between align-items-center">
 
@@ -47,9 +42,7 @@
                                     {{ $article->user->name }}
                                 </p>
 
-                                <a href="{{ route('articles.show', $article) }}" class="btn btn-custom">
-                                    Leggi
-                                </a>
+                                <a href="{{ route('articles.show', $article) }}" class="btn btn-custom">Leggi</a>
                             </div>
                         </div>
                     </div>

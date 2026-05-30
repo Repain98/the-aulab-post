@@ -19,27 +19,20 @@
             <div class="row justify-content-center text-center">
                 <div class="col-12 col-lg-8">
 
-                    <span class="category-badge text-capitalize mb-4 d-inline-block">
+                    <a href="{{ route('articles.byCategory', $article->category) }}"
+                       class="category-badge text-capitalize mb-4 d-inline-block">
                         {{ $article->category->name }}
-                    </span>
+                    </a>
 
-                    <h1 class="hero-title fs-1 mb-4">
-                        {{ $article->title }}
-                    </h1>
+                    <h1 class="hero-title fs-1 mb-4">{{ $article->title }}</h1>
 
-                    <p class="hero-subtitle">
-                        {{ $article->subtitle }}
-                    </p>
+                    <p class="hero-subtitle">{{ $article->subtitle }}</p>
 
                     <div class="article-meta d-flex align-items-center flex-wrap justify-content-center mt-4">
 
-                        <span>
-                            {{ $article->created_at->format('d/m/Y') }}
-                        </span>
+                        <span>{{ $article->created_at->format('d/m/Y') }}</span>
 
-                        <span>
-                            • {{ $article->user->name }}
-                        </span>
+                        <span>• {{ $article->user->name }}</span>
                     </div>
                 </div>
             </div>
@@ -53,18 +46,13 @@
                 <div class="row g-5 align-items-start">
 
                     <div class="col-12 col-lg-7">
-                        <img
-                            src="{{ Storage::url($article->image) }}"
-                            class="article-show-image"
-                            alt="Immagine dell'articolo: {{ $article->title }}"
-                        >
+                        <img src="{{ Storage::url($article->image) }}" class="article-show-image"
+                             alt="Immagine dell'articolo: {{ $article->title }}">
                     </div>
 
                     <div class="col-12 col-lg-5">
                         <div class="article-content">
-                            <div class="article-text">
-                                {{ $article->body }}
-                            </div>
+                            <div class="article-text">{{ $article->body }}</div>
                         </div>
                     </div>
                 </div>

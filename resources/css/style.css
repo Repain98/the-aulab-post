@@ -26,7 +26,7 @@ body {
     overflow-x: hidden;
 }
 
-/* LINKS */
+/* LINK */
 a {
     text-decoration: none;
     transition: 0.25s;
@@ -100,8 +100,43 @@ a:hover {
 }
 
 @media (max-width: 991.98px) {
+    .navbar-nav .nav-item {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        margin-bottom: 0.5rem;
+        position: relative;
+    }
+
+    .nav-item + .nav-item::before,
+    .nav-item::before {
+        content: '·';
+        position: absolute;
+        left: 0.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        opacity: 0.35;
+        font-weight: 700;
+        font-size: 1.2rem;
+    }
+
+    .nav-center-link {
+        display: inline-block;
+        margin-left: 1.5rem;
+    }
+
+    .nav-center-link.active::after {
+        left: -0.25rem;
+        width: calc(100% + 0.5rem);
+    }
+
+    .navbar-nav {
+        margin-top: 1rem;
+    }
+
     .navbar-collapse .d-flex.align-items-center {
-        padding-left: 0.5rem;
+        padding-left: 0;
+        margin-top: 1.5rem;
     }
 }
 
@@ -205,7 +240,7 @@ a:hover {
     url("https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=2070");
 }
 
-/* CARDS */
+/* CARD */
 .article-card {
     background-color: var(--surface);
     border: 1px solid var(--border);
@@ -252,7 +287,7 @@ a:hover {
     gap: 0.4rem;
 }
 
-/* ARTICLE SHOW */
+/* DETTAGLIO ARTICOLO */
 .article-show-image {
     width: 100%;
     height: 520px;
@@ -286,7 +321,7 @@ a:hover {
     color: var(--primary);
 }
 
-/* BADGES */
+/* BADGE */
 .category-badge {
     background-color: rgba(77, 163, 255, 0.15);
     color: var(--primary);
@@ -297,9 +332,16 @@ a:hover {
     font-weight: 600;
     letter-spacing: 1px;
     white-space: nowrap;
+    transition: 0.25s;
 }
 
-/* BUTTONS */
+a.category-badge:hover {
+    background-color: rgba(77, 163, 255, 0.3);
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+/* PULSANTI */
 .btn-custom {
     background-color: var(--primary);
     color: white;
@@ -322,7 +364,7 @@ a:hover {
     font-size: 1rem;
 }
 
-/* FORMS */
+/* FORM */
 .custom-form {
     background-color: var(--surface);
     border: 1px solid var(--border);
@@ -403,7 +445,7 @@ input[type="file"]::file-selector-button:hover {
     color: white;
 }
 
-/** AUTOFILL FIX **/
+/** FIX AUTOFILL **/
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
@@ -468,7 +510,7 @@ select:-webkit-autofill {
     font-weight: 500;
 }
 
-/* ALERTS */
+/* AVVISI */
 .alert-success {
     background-color: rgba(40, 167, 69, 0.15);
     color: #7dff9b;

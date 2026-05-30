@@ -30,6 +30,31 @@ class ArticleController extends Controller implements HasMiddleware
     }
 
     /**
+     * Mostra gli articoli filtrati per categoria.
+     */
+    public function byCategory(Category $category)
+    {
+        $articles = $category->articles()->orderBy('created_at', 'desc')->get();
+        return view('articles.by-category', compact('category', 'articles'));
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Article $article)
+    {
+        return view('articles.show', compact('article'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Article $article)
+    {
+        //
+    }
+
+    /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
@@ -62,22 +87,6 @@ class ArticleController extends Controller implements HasMiddleware
         $categories = Category::all();
 
         return view('articles.create', compact('categories'));
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Article $article)
-    {
-        return view('articles.show', compact('article'));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Article $article)
-    {
-        //
     }
 
     /**

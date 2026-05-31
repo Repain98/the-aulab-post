@@ -3,6 +3,7 @@
         <div class="row justify-content-center">
             <div class="col-12">
                 <h1 class="display-1">Registrati</h1>
+                <p class="hero-subtitle mx-auto">Crea il tuo account e unisciti alla redazione.</p>
             </div>
         </div>
     </div>

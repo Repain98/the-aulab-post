@@ -1,8 +1,9 @@
 <x-layout>
-    <div class="container-fluid small-hero auth-hero">
+    <div class="container-fluid small-hero create-hero">
         <div class="row justify-content-center">
             <div class="col-12">
                 <h1 class="display-1">Inserisci un articolo</h1>
+                <p class="hero-subtitle mx-auto">Condividi le tue storie con la community.</p>
             </div>
         </div>
     </div>
@@ -32,7 +33,7 @@
                         <label for="image" class="form-label">Immagine</label>
                         <div class="d-flex align-items-center gap-3">
                             <button type="button" class="btn btn-outline-light btn-sm" onclick="document.getElementById('image').click()">Scegli file</button>
-                            <span class="file-name" id="file-name">Nessun file selezionato</span>
+                            <span class="text-white-50" id="file-name">Nessun file selezionato</span>
                         </div>
                         <input type="file" name="image" id="image" class="d-none" onchange="document.getElementById('file-name').textContent = this.files[0] ? this.files[0].name : 'Nessun file selezionato'">
                         @error('image')

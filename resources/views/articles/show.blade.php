@@ -13,7 +13,7 @@
         $heroImage = $heroImages[$article->category->name] ?? $heroImages['Tech'];
     @endphp
 
-    <header class="small-hero article-hero"
+    <header class="small-hero"
             style="background-image:linear-gradient(rgba(15,17,21,0.8), rgba(15,17,21,0.95)), url('{{ $heroImage }}'); background-size: cover; background-position: center;">
         <div class="container">
             <div class="row justify-content-center text-center">

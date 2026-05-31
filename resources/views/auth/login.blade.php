@@ -3,6 +3,7 @@
         <div class="row justify-content-center">
             <div class="col-12">
                 <h1 class="display-1">Accedi</h1>
+                <p class="hero-subtitle mx-auto">Bentornato, accedi al tuo account per continuare.</p>
             </div>
         </div>
     </div>

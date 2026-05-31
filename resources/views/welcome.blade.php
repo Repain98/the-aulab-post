@@ -4,9 +4,7 @@
         <div class="container h-100">
             <div class="row h-100 justify-content-center align-items-center text-center">
                 <div class="col-12 col-lg-8">
-
                     <h1 class="hero-title">The Aulab Post</h1>
-
                     <p class="hero-subtitle mt-4">
                         Tecnologia, sport, politica, intrattenimento e cultura raccontati con stile moderno.
                     </p>

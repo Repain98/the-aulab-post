@@ -1,7 +1,7 @@
 <x-layout>
 
     <div class="container-fluid small-hero"
-         style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=2070'); background-size: cover; background-position: center;">
+         style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('https://images.unsplash.com/photo-1457369804613-52c61a468e7d?q=80&w=2070'); background-size: cover; background-position: center;">
         <div class="row justify-content-center">
             <div class="col-12">
 

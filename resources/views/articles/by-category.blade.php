@@ -19,7 +19,7 @@
             <div class="col-12">
                 <h1 class="display-1 text-capitalize">{{ $category->name }}</h1>
 
-                <p class="hero-subtitle mx-auto">Esplora tutti gli articoli di questa categoria.</p>
+                <p class="hero-subtitle mx-auto">Scopri tutti gli articoli nella categoria {{ $category->name }}.</p>
             </div>
         </div>
     </div>

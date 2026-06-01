@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg custom-navbar sticky-top">
+<nav class="navbar navbar-expand-lg custom-navbar">
     <div class="container">
 
         <a class="navbar-brand" href="{{ route('homepage') }}">The Aulab Post</a>
@@ -24,18 +24,30 @@
                 </li>
 
                 @auth
-                    <li class="nav-item mx-3">
-                        <a class="nav-link nav-center-link{{ request()->routeIs('articles.create') ? ' active' : '' }}"
-                           href="{{ route('articles.create') }}">Scrivi
-                        </a>
-                    </li>
+                    @if (Auth::user()->is_writer || Auth::user()->is_admin)
+                        <li class="nav-item mx-3">
+                            <a class="nav-link nav-center-link{{ request()->routeIs('articles.create') ? ' active' : '' }}"
+                               href="{{ route('articles.create') }}">Scrivi
+                            </a>
+                        </li>
+                    @endif
+
+                    @if (Auth::user()->is_admin)
+                        <li class="nav-item mx-3">
+                            <a class="nav-link nav-center-link{{ request()->routeIs('admin.dashboard') ? ' active' : '' }}"
+                               href="{{ route('admin.dashboard') }}">Admin
+                            </a>
+                        </li>
+                    @endif
                 @endauth
 
-                <li class="nav-item mx-3">
-                    <a class="nav-link nav-center-link{{ request()->routeIs('careers') ? ' active' : '' }}"
-                       href="{{ route('careers') }}">Lavora con noi
-                    </a>
-                </li>
+                @unless (Auth::check() && (Auth::user()->is_admin || Auth::user()->is_revisor || Auth::user()->is_writer))
+                    <li class="nav-item mx-3">
+                        <a class="nav-link nav-center-link{{ request()->routeIs('careers') ? ' active' : '' }}"
+                           href="{{ route('careers') }}">Lavora con noi
+                        </a>
+                    </li>
+                @endunless
             </ul>
 
             <div class="d-flex align-items-center gap-3">

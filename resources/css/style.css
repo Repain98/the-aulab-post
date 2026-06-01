@@ -32,8 +32,7 @@ a:hover {
 
 /* NAVBAR */
 .custom-navbar {
-    background-color: rgba(15, 17, 21, 0.95) !important;
-    backdrop-filter: blur(10px);
+    background-color: var(--background) !important;
     border-bottom: 1px solid var(--border);
     padding: 1rem 0;
 }
@@ -341,6 +340,10 @@ a:hover {
     gap: 0.4rem;
 }
 
+.article-meta a:hover {
+    color: var(--primary) !important;
+}
+
 /* DETTAGLIO ARTICOLO */
 .article-show-image {
     width: 100%;
@@ -411,6 +414,56 @@ a.category-badge:hover {
     background-color: var(--primary-hover);
     transform: translateY(-2px);
     color: white !important;
+}
+
+/* TABELLA */
+.table-container {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.custom-table thead th {
+    background-color: var(--surface-light);
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 1rem 1.25rem;
+    text-align: start;
+    border-bottom: 2px solid var(--border);
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.custom-table tbody th,
+.custom-table tbody td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+.custom-table tbody tr {
+    transition: 0.2s;
+}
+
+.custom-table tbody tr:hover {
+    background-color: rgba(77, 163, 255, 0.04);
+}
+
+.custom-table tbody tr:last-child td,
+.custom-table tbody tr:last-child th {
+    border-bottom: none;
+}
+
+.btn-custom.btn-sm {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.82rem;
 }
 
 /* FORM */

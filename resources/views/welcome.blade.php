@@ -19,6 +19,10 @@
         </div>
     @endif
 
+    @if (session('alert'))
+        <div class="alert alert-danger">{{ session('alert') }}</div>
+    @endif
+
     <section class="container my-5">
 
         <h2 class="fs-2 fw-bold mb-4">Ultimi articoli</h2>

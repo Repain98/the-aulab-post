@@ -39,19 +39,16 @@ a:hover {
 
 .navbar-brand {
     color: var(--text) !important;
-    font-weight: 700;
     font-size: 1.5rem;
     letter-spacing: 1px;
 }
 
 .nav-link {
     color: var(--text-muted) !important;
-    font-weight: 500;
 }
 
 .nav-center-link {
     font-size: 1rem;
-    font-weight: 600;
     letter-spacing: 0.3px;
     position: relative;
 }
@@ -80,7 +77,6 @@ a:hover {
     color: var(--text) !important;
     padding: 0.5rem 0;
     font-size: 1rem;
-    font-weight: 600;
 }
 
 .nav-login-link:hover {
@@ -173,9 +169,6 @@ a:hover {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    display: flex;
-    align-items: center;
-    position: relative;
     border-bottom: 1px solid var(--border);
 }
 
@@ -261,11 +254,7 @@ a:hover {
 
 .small-hero {
     min-height: 40vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     padding: 5rem 1rem;
-    text-align: center;
     border-bottom: 1px solid var(--border);
     background-size: cover;
     background-position: center;
@@ -416,6 +405,47 @@ a.category-badge:hover {
     color: white !important;
 }
 
+.btn-accept,
+.btn-reject {
+    border-radius: 12px;
+    padding: 0.65rem 1.4rem;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.btn-accept:hover,
+.btn-reject:hover {
+    transform: translateY(-2px);
+}
+
+.btn-accept {
+    background-color: rgba(40, 167, 69, 0.12);
+    color: #7dff9b;
+    border: 1px solid rgba(40, 167, 69, 0.25);
+}
+
+.btn-accept:hover {
+    background-color: rgba(40, 167, 69, 0.25);
+    border-color: #7dff9b;
+    color: #7dff9b;
+}
+
+.btn-reject {
+    background-color: rgba(255, 107, 107, 0.12);
+    color: #ff8a8a;
+    border: 1px solid rgba(255, 107, 107, 0.25);
+}
+
+.btn-reject:hover {
+    background-color: rgba(255, 107, 107, 0.25);
+    border-color: #ff8a8a;
+    color: #ff8a8a;
+}
+
+.gap-6 {
+    gap: 6rem !important;
+}
+
 /* TABELLA */
 .table-container {
     background-color: var(--surface);
@@ -434,7 +464,7 @@ a.category-badge:hover {
     color: var(--text-muted);
     font-weight: 600;
     padding: 1rem 1.25rem;
-    text-align: start;
+    text-align: center;
     border-bottom: 2px solid var(--border);
     font-size: 0.8rem;
     letter-spacing: 0.5px;
@@ -466,15 +496,21 @@ a.category-badge:hover {
     font-size: 0.82rem;
 }
 
+.mb-6 {
+    margin-bottom: 5rem !important;
+}
+
+.my-6 {
+    margin-top: 5rem !important;
+    margin-bottom: 5rem !important;
+}
+
 /* FORM */
 .custom-form {
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: 24px;
     padding: 2rem;
-    margin-top: -80px;
-    position: relative;
-    z-index: 10;
 }
 
 .form-select {
@@ -564,12 +600,10 @@ select:-webkit-autofill {
     background-color: #0b0d11;
     border-top: 1px solid var(--border);
     color: var(--text-muted);
-    margin-top: 4rem;
+    margin-top: 5rem;
 }
 
 .footer-social-wrapper {
-    display: flex;
-    justify-content: center;
     gap: 18px;
     padding: 26px 1rem 26px;
 }
@@ -600,7 +634,6 @@ select:-webkit-autofill {
 
 .footer-bottom {
     padding: 0.75rem 1rem;
-    text-align: center;
     border-top: 1px solid var(--border);
     font-size: 13px;
     color: var(--text-muted);

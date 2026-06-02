@@ -1,5 +1,5 @@
 <x-layout>
-    <div class="container-fluid small-hero create-hero">
+    <div class="container-fluid small-hero create-hero d-flex align-items-center justify-content-center text-center">
         <div class="row justify-content-center">
             <div class="col-12">
                 <h1 class="display-1">Inserisci un articolo</h1>
@@ -7,7 +7,7 @@
             </div>
         </div>
     </div>
-    <div class="container my-5">
+    <div class="container my-6">
         <div class="row justify-content-center">
             <div class="col-12 col-md-8">
                 <form action="{{ route('articles.store') }}" method="post" class="custom-form"

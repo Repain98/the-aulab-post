@@ -1,6 +1,6 @@
 <x-layout>
 
-    <header class="hero-section">
+    <header class="hero-section d-flex align-items-center position-relative">
         <div class="container h-100">
             <div class="row h-100 justify-content-center align-items-center text-center">
                 <div class="col-12 col-lg-8">
@@ -23,7 +23,7 @@
         <div class="alert alert-danger">{{ session('alert') }}</div>
     @endif
 
-    <section class="container my-5">
+    <section class="container my-6">
 
         <h2 class="fs-2 fw-bold mb-4">Ultimi articoli</h2>
 
@@ -39,8 +39,8 @@
                         <div class="card-body d-flex flex-column h-100 p-4">
 
                             <div class="mb-3">
-                                <a href="{{ route('articles.byCategory', $article->category) }}"
-                                   class="category-badge text-capitalize d-inline-block">{{ $article->category->name }}
+<a href="{{ route('articles.byCategory', $article->category) }}"
+   class="category-badge text-capitalize d-inline-block">{{ $article->category?->name }}
                                 </a>
                             </div>
 
@@ -54,7 +54,7 @@
                                     {{ $article->created_at->format('d/m/Y') }}
                                     •
                                     <a href="{{ route('articles.byUser', $article->user) }}"
-                                       class="text-light">{{ $article->user->name }}</a>
+                                       class="text-light">{{ $article->user?->name ?? 'Anonimo' }}</a>
                                 </p>
 
                                 <a href="{{ route('articles.show', $article) }}" class="btn btn-custom">Leggi</a>

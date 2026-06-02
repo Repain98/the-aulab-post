@@ -1,19 +1,8 @@
 <x-layout>
 
-    @php
-        $heroImages = [
-            'Tech' => 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070',
-            'Politica' => 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&w=2070',
-            'Sport' => 'https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a',
-            'Food & Drink' => 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070',
-            'Intrattenimento' => 'https://images.unsplash.com/photo-1603190287605-e6ade32fa852',
-            'Economia' => 'https://plus.unsplash.com/premium_photo-1681487769650-a0c3fbaed85a',
-        ];
+    @php $heroImage = $heroImages[$category->name] ?? $heroImages['Tech']; @endphp
 
-        $heroImage = $heroImages[$category->name] ?? 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=2070';
-    @endphp
-
-    <div class="container-fluid small-hero"
+    <div class="container-fluid small-hero d-flex align-items-center justify-content-center text-center"
          style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('{{ $heroImage }}'); background-size: cover; background-position: center;">
         <div class="row justify-content-center">
             <div class="col-12">
@@ -24,7 +13,7 @@
         </div>
     </div>
 
-    <section class="container my-5">
+    <section class="container my-6">
         <div class="row g-4">
 
             @forelse ($articles as $article)
@@ -47,7 +36,7 @@
                                     {{ $article->created_at->format('d/m/Y') }}
                                     •
                                     <a href="{{ route('articles.byUser', $article->user) }}"
-                                       class="text-light">{{ $article->user->name }}</a>
+                                       class="text-light">{{ $article->user?->name ?? 'Anonimo' }}</a>
                                 </p>
 
                                 <a href="{{ route('articles.show', $article) }}" class="btn btn-custom">Leggi</a>

@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Category;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -28,7 +29,7 @@ class DatabaseSeeder extends Seeder
                 ['email' => $user['email']],
                 [
                     'name' => $user['name'],
-                    'password' => bcrypt('password'),
+                    'password' => Hash::make('password'),
                     'is_admin' => $user['is_admin'] ?? false,
                     'is_revisor' => $user['is_revisor'] ?? false,
                     'is_writer' => $user['is_writer'] ?? false,

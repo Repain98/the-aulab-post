@@ -1,12 +1,11 @@
 <x-layout>
 
-    <div class="container-fluid small-hero"
+    <div class="container-fluid small-hero d-flex align-items-center justify-content-center text-center"
          style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=2070'); background-size: cover; background-position: center;">
         <div class="row justify-content-center">
             <div class="col-12">
                 <h1 class="display-1">Dashboard Amministratore</h1>
-                <p class="hero-subtitle mx-auto">Bentornato, {{ Auth::user()->name }}. Gestisci le richieste di
-                    lavoro.</p>
+                <p class="hero-subtitle mx-auto">Bentornato, {{ Auth::user()->name }}. Gestisci le richieste di lavoro.</p>
             </div>
         </div>
     </div>
@@ -16,23 +15,20 @@
         </div>
     @endif
 
-    <div class="container my-5">
+    <div class="container my-6">
         <div class="row justify-content-center">
-            <div class="col-12 mb-5">
-                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-shield-lock me-2" style="color: var(--primary)"></i>Richieste
-                    per amministratore</h2>
+            <div class="col-12 mb-6">
+                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-shield-lock me-2" style="color: var(--primary)"></i>Richieste per amministratore</h2>
                 <x-requests-table :roleRequests="$adminRequests" role="amministratore"/>
             </div>
 
-            <div class="col-12 mb-5">
-                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-check-circle me-2" style="color: var(--primary)"></i>Richieste
-                    per revisore</h2>
+            <div class="col-12 mb-6">
+                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-check-circle me-2" style="color: var(--primary)"></i>Richieste per revisore</h2>
                 <x-requests-table :roleRequests="$revisorRequests" role="revisore"/>
             </div>
 
             <div class="col-12">
-                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-pencil me-2" style="color: var(--primary)"></i>Richieste
-                    per redattore</h2>
+                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-pencil me-2" style="color: var(--primary)"></i>Richieste per redattore</h2>
                 <x-requests-table :roleRequests="$writerRequests" role="redattore"/>
             </div>
         </div>

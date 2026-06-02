@@ -19,7 +19,7 @@ class PublicController extends Controller implements HasMiddleware
 
     public function homepage()
     {
-        $articles = Article::orderBy('created_at', 'desc')->take(6)->get();
+        $articles = Article::where('is_accepted', true)->orderBy('created_at', 'desc')->take(6)->get();
 
         return view('welcome', compact('articles'));
     }
@@ -67,7 +67,8 @@ class PublicController extends Controller implements HasMiddleware
                 break;
         }
 
-        $user->update();
+        $user->save();
+
         return redirect(route('homepage'))->with('message', 'Mail inviata con successo!');
     }
 }

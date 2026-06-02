@@ -1,6 +1,6 @@
 <x-layout>
 
-    <div class="container-fluid small-hero"
+    <div class="container-fluid small-hero d-flex align-items-center justify-content-center text-center"
          style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('https://images.unsplash.com/photo-1457369804613-52c61a468e7d?q=80&w=2070'); background-size: cover; background-position: center;">
         <div class="row justify-content-center">
             <div class="col-12">
@@ -12,7 +12,7 @@
         </div>
     </div>
 
-    <section class="container my-5">
+    <section class="container my-6">
         <div class="row g-4">
 
             @forelse ($articles as $article)
@@ -24,11 +24,13 @@
 
                         <div class="card-body d-flex flex-column h-100 p-4">
 
-                            <div class="mb-3">
-                                <a href="{{ route('articles.byCategory', $article->category) }}"
-                                   class="category-badge text-capitalize d-inline-block">{{ $article->category->name }}
-                                </a>
-                            </div>
+                            @if ($article->category)
+                                <div class="mb-3">
+                                    <a href="{{ route('articles.byCategory', $article->category) }}"
+                                       class="category-badge text-capitalize d-inline-block">{{ $article->category->name }}
+                                    </a>
+                                </div>
+                            @endif
 
                             <h3 class="article-title">{{ $article->title }}</h3>
 
@@ -40,7 +42,7 @@
                                     {{ $article->created_at->format('d/m/Y') }}
                                     •
                                     <a href="{{ route('articles.byUser', $article->user) }}"
-                                       class="text-light">{{ $article->user->name }}</a>
+                                       class="text-light">{{ $article->user?->name ?? 'Anonimo' }}</a>
                                 </p>
 
                                 <a href="{{ route('articles.show', $article) }}" class="btn btn-custom">Leggi</a>

@@ -1,6 +1,6 @@
 <footer class="custom-footer">
 
-    <div class="footer-social-wrapper">
+    <div class="footer-social-wrapper d-flex justify-content-center">
 
         <a href="https://www.facebook.com/?locale=it_IT"
            aria-label="Facebook"
@@ -33,7 +33,7 @@
         </a>
     </div>
 
-    <div class="footer-bottom">
+    <div class="footer-bottom text-center">
         © 2026 Copyright:
         <a href="https://aulab.it/">The Aulab Post</a>
     </div>

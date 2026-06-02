@@ -1,19 +1,8 @@
 <x-layout>
 
-    @php
-        $heroImages = [
-            'Tech' => 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070',
-            'Politica' => 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&w=2070',
-            'Sport' => 'https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a',
-            'Food & Drink' => 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070',
-            'Intrattenimento' => 'https://images.unsplash.com/photo-1603190287605-e6ade32fa852',
-            'Economia' => 'https://plus.unsplash.com/premium_photo-1681487769650-a0c3fbaed85a',
-        ];
+    @php $heroImage = $heroImages[$article->category?->name] ?? $heroImages['Tech']; @endphp
 
-        $heroImage = $heroImages[$article->category->name] ?? $heroImages['Tech'];
-    @endphp
-
-    <header class="small-hero"
+    <header class="small-hero d-flex align-items-center justify-content-center text-center"
             style="background-image:linear-gradient(rgba(15,17,21,0.8), rgba(15,17,21,0.95)), url('{{ $heroImage }}'); background-size: cover; background-position: center;">
         <div class="container">
             <div class="row justify-content-center text-center">
@@ -21,7 +10,7 @@
 
                     <a href="{{ route('articles.byCategory', $article->category) }}"
                        class="category-badge text-capitalize mb-4 d-inline-block">
-                        {{ $article->category->name }}
+                        {{ $article->category?->name }}
                     </a>
 
                     <h1 class="hero-title fs-1 mb-4">{{ $article->title }}</h1>
@@ -33,14 +22,14 @@
                         <span>{{ $article->created_at->format('d/m/Y') }}</span>
 
                         <span>• <a href="{{ route('articles.byUser', $article->user) }}"
-                                      class="text-light">{{ $article->user->name }}</a></span>
+                                   class="text-light">{{ $article->user?->name ?? 'Anonimo' }}</a></span>
                     </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <section class="container my-5">
+    <section class="container my-6">
         <div class="row justify-content-center">
             <div class="col-12">
 
@@ -58,7 +47,32 @@
                     </div>
                 </div>
 
-                <div class="text-center mt-5">
+                @if (Auth::user() && Auth::user()->is_revisor)
+                    <div class="d-flex justify-content-center gap-6 mt-5">
+                        @if (is_null($article->is_accepted))
+                            <form action="{{ route('revisor.acceptArticle', $article) }}" method="post">
+                                @csrf
+                                <button type="submit" class="btn btn-accept"><i class="bi bi-check-circle me-2"></i>Accetta
+                                </button>
+                            </form>
+
+                            <form action="{{ route('revisor.rejectArticle', $article) }}" method="post">
+                                @csrf
+                                <button type="submit" class="btn btn-reject"><i class="bi bi-x-circle me-2"></i>Rifiuta
+                                </button>
+                            </form>
+                        @else
+                            <form action="{{ route('revisor.undoArticle', $article) }}" method="post">
+                                @csrf
+                                <button type="submit" class="btn btn-outline-light fw-semibold"><i
+                                        class="bi bi-arrow-counterclockwise me-2"></i>Riporta in revisione
+                                </button>
+                            </form>
+                        @endif
+                    </div>
+                @endif
+
+                <div class="text-center" style="margin-top: 4rem;">
                     <a href="{{ route('articles.index') }}" class="btn btn-custom">
                         <i class="bi bi-arrow-left me-2"></i>Torna agli articoli
                     </a>

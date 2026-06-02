@@ -1,5 +1,5 @@
 <x-layout>
-    <div class="container-fluid small-hero careers-hero">
+    <div class="container-fluid small-hero careers-hero d-flex align-items-center justify-content-center text-center">
         <div class="row justify-content-center">
             <div class="col-12">
                 <h1 class="display-1">Lavora con noi</h1>
@@ -8,8 +8,8 @@
         </div>
     </div>
 
-    <div class="container my-5">
-        <div class="row justify-content-center">
+    <div class="container my-6">
+        <div class="row justify-content-center align-items-md-center">
 
             <div class="col-12 col-md-6">
                 <form action="{{ route('careers.submit') }}" method="POST" class="custom-form">
@@ -63,22 +63,22 @@
                 </form>
             </div>
 
-            <div class="col-12 col-md-6 d-flex flex-column px-4 pt-1 pb-5 px-md-5 pt-md-0">
-                <div class="mb-5 pb-4 my-md-auto">
+            <div class="col-12 col-md-6 px-4 py-4 px-md-5">
+                <div class="mb-6">
                     <h2><i class="bi bi-shield-lock me-2" style="color: var(--primary)"></i> Lavora come <span
                             style="color: var(--primary)">amministratore</span></h2>
                     <p class="mb-0" style="max-width: 38ch">Scegliendo di lavorare come amministratore, ti occuperai di
                         gestire le richieste di lavoro e di aggiungere e modificare le categorie.</p>
                 </div>
 
-                <div class="mb-5 pb-4 my-md-auto">
+                <div class="mb-6">
                     <h2><i class="bi bi-check-circle me-2" style="color: var(--primary)"></i> Lavora come <span
                             style="color: var(--primary)">revisore</span></h2>
                     <p class="mb-0" style="max-width: 38ch">Scegliendo di lavorare come revisore, deciderai se un
                         articolo può essere pubblicato o meno in piattaforma.</p>
                 </div>
 
-                <div class="my-md-auto">
+                <div>
                     <h2><i class="bi bi-pencil me-2" style="color: var(--primary)"></i> Lavora come <span
                             style="color: var(--primary)">redattore</span></h2>
                     <p class="mb-0" style="max-width: 38ch">Scegliendo di lavorare come redattore, potrai scrivere gli

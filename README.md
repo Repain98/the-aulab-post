@@ -26,9 +26,7 @@ Piattaforma di news/blog sviluppata con Laravel 13 e Bootstrap 5.
 - Click per ricerca per categoria
 - Click per ricerca per scrittore
 
-## Prossime Funzionalità
-
-### User Story 3 — Admin, Revisor e Writer `in sviluppo`
+### User Story 3 — Admin, Revisor e Writer
 
 - Tre nuovi ruoli: Admin, Revisor, Writer
 - Un utente registrato richiede di entrare a far parte del team tramite un form di "lavora con noi"
@@ -37,7 +35,9 @@ Piattaforma di news/blog sviluppata con Laravel 13 e Bootstrap 5.
 - Bottone accetta articolo
 - Bottone rifiuta articolo
 
-### User Story 4 — Ricerca Full-Text
+## Prossime Funzionalità
+
+### User Story 4 — Ricerca Full-Text `(in sviluppo)`
 
 - Implementazione della ricerca full-text
     - Ricerca per titolo
@@ -93,10 +93,4 @@ In un secondo terminale:
 
 ```bash
 npm run dev
-```
-
-Oppure, per avviare server, queue e Vite simultaneamente:
-
-```bash
-composer run dev
 ```

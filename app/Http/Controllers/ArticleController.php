@@ -16,7 +16,7 @@ class ArticleController extends Controller implements HasMiddleware
     public static function middleware()
     {
         return [
-            new Middleware('auth', except: ['index', 'show', 'byCategory', 'byUser']),
+            new Middleware('auth', except: ['index', 'show', 'byCategory', 'byUser', 'search']),
         ];
     }
 
@@ -91,6 +91,17 @@ class ArticleController extends Controller implements HasMiddleware
         return redirect(route('homepage'))->with('message', 'Articolo registrato con successo');
     }
 
+    public function search(Request $request)
+    {
+        $query = $request->input('q');
+
+        $articles = blank($query)
+            ? collect()
+            : Article::search($query)->where('is_accepted', true)->orderBy('created_at', 'desc')->get();
+
+        return view('articles.search', compact('articles', 'query'));
+    }
+
     /**
      * Show the form for creating a new resource.
      */
@@ -116,4 +127,6 @@ class ArticleController extends Controller implements HasMiddleware
     {
         //
     }
+
+    public function articlesSearch() {}
 }

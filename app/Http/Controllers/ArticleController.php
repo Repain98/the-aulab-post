@@ -4,12 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Models\Category;
+use App\Models\Tag;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\Rule;
 
 class ArticleController extends Controller implements HasMiddleware
 {
@@ -72,14 +72,15 @@ class ArticleController extends Controller implements HasMiddleware
     public function store(Request $request)
     {
         $request->validate([
-            'title' => ['required', 'min:5', Rule::unique('articles')],
-            'subtitle' => ['required', 'min:5'],
-            'body' => ['required', 'min:10'],
-            'image' => ['required', 'image', 'mimes:jpeg,png,webp', 'max:2048'],
-            'category' => ['required'],
+            'title' => 'required|unique:articles|min:5',
+            'subtitle' => 'required|min:5',
+            'body' => 'required|min:10',
+            'image' => 'required|image|mimes:jpeg,png,webp|max:2048',
+            'category' => 'required',
+            'tags' => 'nullable|string|max:255',
         ]);
 
-        Article::create([
+        $article = Article::create([
             'title' => $request->title,
             'subtitle' => $request->subtitle,
             'body' => $request->body,
@@ -88,7 +89,16 @@ class ArticleController extends Controller implements HasMiddleware
             'user_id' => Auth::user()->id,
         ]);
 
-        return redirect(route('homepage'))->with('message', 'Articolo registrato con successo');
+        if ($request->filled('tags')) {
+            $tagNames = array_filter(array_map('trim', explode(',', $request->tags)));
+
+            foreach ($tagNames as $name) {
+                $tag = Tag::firstOrCreate(['name' => strtolower($name)]);
+                $article->tags()->syncWithoutDetaching($tag);
+            }
+        }
+
+        return redirect(route('homepage'))->with('message', 'Articolo creato con successo');
     }
 
     /**

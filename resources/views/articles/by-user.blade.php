@@ -36,10 +36,17 @@
 
                             <p class="article-subtitle">{{ $article->subtitle }}</p>
 
+                            <p class="my-0">
+                                @foreach($article->tags as $tag)
+                                    <span class="tag-badge">#{{ $tag->name }}</span>
+                                @endforeach
+                            </p>
+
                             <div class="mt-auto d-flex justify-content-between align-items-center">
 
                                 <p class="article-meta d-flex align-items-center flex-wrap mb-0">
-                                    {{ ($article->published_at ?? $article->created_at)->format('d/m/Y') }}
+                                    <span>{{ ($article->published_at ?? $article->created_at)->format('d/m/Y') }}</span>
+                                    <span class="article-meta-sep">•</span>
                                     <a href="{{ route('articles.byUser', $article->user) }}"
                                        class="text-light">{{ $article->user?->name ?? 'Anonimo' }}</a>
                                 </p>

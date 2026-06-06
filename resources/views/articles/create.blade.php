@@ -1,4 +1,5 @@
 <x-layout>
+
     <div class="container-fluid small-hero create-hero d-flex align-items-center justify-content-center text-center">
         <div class="row justify-content-center">
             <div class="col-12">
@@ -7,11 +8,13 @@
             </div>
         </div>
     </div>
+
     <div class="container my-6">
         <div class="row justify-content-center">
             <div class="col-12 col-md-8">
                 <form action="{{ route('articles.store') }}" method="post" class="custom-form"
                       enctype="multipart/form-data">
+
                     @csrf
                     <div class="mb-3">
                         <label for="title" class="form-label">Titolo</label>
@@ -21,6 +24,7 @@
                         <div class="alert alert-danger py-2 mt-1 mb-0">{{ $message }}</div>
                         @enderror
                     </div>
+
                     <div class="mb-3">
                         <label for="subtitle" class="form-label">Sottotitolo</label>
                         <input type="text" name="subtitle" class="form-control" id="subtitle"
@@ -29,17 +33,22 @@
                         <div class="alert alert-danger py-2 mt-1 mb-0">{{ $message }}</div>
                         @enderror
                     </div>
+
                     <div class="mb-3">
                         <label for="image" class="form-label">Immagine</label>
                         <div class="d-flex align-items-center gap-3">
-                            <button type="button" class="btn btn-outline-light btn-sm" onclick="document.getElementById('image').click()">Scegli file</button>
+                            <button type="button" class="btn btn-outline-light btn-sm"
+                                    onclick="document.getElementById('image').click()">Scegli file
+                            </button>
                             <span class="text-white-50" id="file-name">Nessun file selezionato</span>
                         </div>
-                        <input type="file" name="image" id="image" class="d-none" onchange="document.getElementById('file-name').textContent = this.files[0] ? this.files[0].name : 'Nessun file selezionato'">
+                        <input type="file" name="image" id="image" class="d-none"
+                               onchange="document.getElementById('file-name').textContent = this.files[0] ? this.files[0].name : 'Nessun file selezionato'">
                         @error('image')
                         <div class="alert alert-danger py-2 mt-1 mb-0">{{ $message }}</div>
                         @enderror
                     </div>
+
                     <div class="mb-3">
                         <label for="category" class="form-label">Categoria</label>
                         <select name="category" id="category" class="form-select" required>
@@ -56,6 +65,7 @@
                         <div class="alert alert-danger py-2 mt-1 mb-0">{{ $message }}</div>
                         @enderror
                     </div>
+
                     <div class="mb-3">
                         <label for="body" class="form-label">Corpo del testo</label>
                         <textarea name="body" class="form-control" id="body" cols="30"
@@ -65,9 +75,21 @@
                         <div class="alert alert-danger py-2 mt-1 mb-0">{{ $message }}</div>
                         @enderror
                     </div>
+
+                    <div class="mb-3">
+                        <label for="tags" class="form-label">Tags</label>
+                        <input type="text" name="tags" class="form-control" id="tags" value="{{ old('tags') }}">
+                        <span class="small text-muted fst-italic">Dividi ogni tag con una virgola</span>
+                        @error('tags')
+                        <div class="alert alert-danger py-2 mt-1 mb-0">{{ $message }}</div>
+                        @enderror
+                    </div>
+
                     <div class="mt-5 d-flex justify-content-center flex-column align-items-center">
-                        <button type="submit" class="btn btn-custom"><i class="bi bi-send me-2"></i>Inserisci articolo</button>
-                        <a href="{{ route('homepage') }}" class="text-light mt-2 opacity-75"><i class="bi bi-arrow-left me-2"></i>Torna alla home</a>
+                        <button type="submit" class="btn btn-custom"><i class="bi bi-send me-2"></i>Inserisci articolo
+                        </button>
+                        <a href="{{ route('homepage') }}" class="text-light mt-2 opacity-75"><i
+                                class="bi bi-arrow-left me-2"></i>Torna alla home</a>
                     </div>
                 </form>
             </div>

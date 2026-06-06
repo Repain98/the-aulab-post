@@ -21,6 +21,7 @@
 
                     <div class="article-meta d-flex align-items-center flex-wrap justify-content-center mt-4">
                         <span>{{ ($article->published_at ?? $article->created_at)->format('d/m/Y') }}</span>
+                        <span class="article-meta-sep">•</span>
                         <a href="{{ route('articles.byUser', $article->user) }}"
                            class="text-light">{{ $article->user?->name ?? 'Anonimo' }}</a>
                     </div>
@@ -43,6 +44,14 @@
                     <div class="col-12 col-lg-5">
                         <div class="article-content">
                             <div class="article-text">{{ $article->body }}</div>
+
+                            @if ($article->tags->isNotEmpty())
+                                <div class="mt-4 pt-3 border-top border-secondary">
+                                    @foreach($article->tags as $tag)
+                                        <span class="tag-badge">#{{ $tag->name }}</span>
+                                    @endforeach
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>

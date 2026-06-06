@@ -3,10 +3,10 @@
 
         <thead>
         <tr>
-            <th scope="col">#</th>
-            <th scope="col">Nome</th>
-            <th scope="col">Email</th>
-            <th scope="col">Azioni</th>
+            <th scope="col" style="width:8%">#</th>
+            <th scope="col" style="width:24%">Nome</th>
+            <th scope="col" style="width:40%">Email</th>
+            <th scope="col" style="width:28%">Azioni</th>
         </tr>
         </thead>
 
@@ -18,29 +18,17 @@
                 <td>{{ $user->name }}</td>
                 <td>{{ $user->email }}</td>
                 <td>
-                    @switch($role)
-                        @case('amministratore')
-                            <form action="{{ route('admin.setAdmin', $user) }}" method="post">
-                                @csrf
-                                @method('patch')
-                                <button class="btn btn-custom btn-sm">Attiva {{ $role }}</button>
-                            </form>
-                            @break
-                        @case('revisore')
-                            <form action="{{ route('admin.setRevisor', $user) }}" method="post">
-                                @csrf
-                                @method('patch')
-                                <button class="btn btn-custom btn-sm">Attiva {{ $role }}</button>
-                            </form>
-                            @break
-                        @case('redattore')
-                            <form action="{{ route('admin.setWriter', $user) }}" method="post">
-                                @csrf
-                                @method('patch')
-                                <button class="btn btn-custom btn-sm">Attiva {{ $role }}</button>
-                            </form>
-                            @break
-                    @endswitch
+                    @php
+                        $labels = ['admin' => 'amministratore', 'revisor' => 'revisore', 'writer' => 'redattore'];
+                        $routes = ['admin' => 'admin.setAdmin', 'revisor' => 'admin.setRevisor', 'writer' => 'admin.setWriter'];
+                    @endphp
+                    @if (isset($routes[$role]))
+                        <form action="{{ route($routes[$role], $user) }}" method="post">
+                            @csrf
+                            @method('patch')
+                            <button class="btn btn-custom btn-sm">Attiva {{ $labels[$role] }}</button>
+                        </form>
+                    @endif
                 </td>
             </tr>
 

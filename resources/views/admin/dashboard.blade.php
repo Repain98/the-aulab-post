@@ -14,22 +14,27 @@
             <div class="alert alert-success">{{ session('message') }}</div>
         </div>
     @endif
+    @if(session('alert'))
+        <div class="container mt-4">
+            <div class="alert alert-danger">{{ session('alert') }}</div>
+        </div>
+    @endif
 
     <div class="container my-6">
         <div class="row justify-content-center">
             <div class="col-12 mb-6">
-                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-shield-lock me-2" style="color: var(--primary)"></i>Richieste per amministratore</h2>
-                <x-requests-table :roleRequests="$adminRequests" role="amministratore"/>
+                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-shield-lock me-2 icon-primary"></i>Richieste per amministratore</h2>
+                <x-requests-table :roleRequests="$adminRequests" role="admin"/>
             </div>
 
             <div class="col-12 mb-6">
-                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-check-circle me-2" style="color: var(--primary)"></i>Richieste per revisore</h2>
-                <x-requests-table :roleRequests="$revisorRequests" role="revisore"/>
+                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-check-circle me-2 icon-primary"></i>Richieste per revisore</h2>
+                <x-requests-table :roleRequests="$revisorRequests" role="revisor"/>
             </div>
 
             <div class="col-12">
-                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-pencil me-2" style="color: var(--primary)"></i>Richieste per redattore</h2>
-                <x-requests-table :roleRequests="$writerRequests" role="redattore"/>
+                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-pencil me-2 icon-primary"></i>Richieste per redattore</h2>
+                <x-requests-table :roleRequests="$writerRequests" role="writer"/>
             </div>
         </div>
     </div>

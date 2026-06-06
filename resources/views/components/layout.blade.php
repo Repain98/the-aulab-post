@@ -21,7 +21,7 @@
 
 <x-navbar/>
 
-<div class="min-vh-100">{{ $slot }}</div>
+<div class="min-vh-100 overflow-x-hidden">{{ $slot }}</div>
 
 <x-footer/>
 </body>

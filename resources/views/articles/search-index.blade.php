@@ -1,7 +1,7 @@
 <x-layout>
 
     <div class="container-fluid small-hero d-flex align-items-center justify-content-center text-center"
-         style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('https://images.unsplash.com/photo-1457369804613-52c61a468e7d?q=80&w=2070'); background-size: cover; background-position: center;">
+         style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('https://images.unsplash.com/photo-1743796055664-3473eedab36e?q=80&w=2070'); background-size: cover; background-position: center;">
         <div class="row justify-content-center">
             <div class="col-12">
 
@@ -46,8 +46,7 @@
                                 <div class="mt-auto d-flex justify-content-between align-items-center">
 
                                     <p class="article-meta d-flex align-items-center flex-wrap mb-0">
-                                        {{ $article->created_at->format('d/m/Y') }}
-                                        •
+                                        {{ ($article->published_at ?? $article->created_at)->format('d/m/Y') }}
                                         <a href="{{ route('articles.byUser', $article->user) }}"
                                            class="text-light">{{ $article->user?->name ?? 'Anonimo' }}</a>
                                     </p>
@@ -59,29 +58,12 @@
                     </div>
                 @empty
                     <div class="text-center py-5">
-                        <i class="bi bi-search text-secondary d-block" style="font-size: 3rem;"></i>
-                        <p class="text-secondary fs-5 mt-3">Nessun articolo trovato per "{{ $query }}".</p>
-                        <p class="text-muted small">Prova con altri termini.</p>
+                        <i class="bi bi-search d-block mb-5 icon-primary fs-1"></i>
+                        <p class="text-light fs-5 mt-3">Nessun articolo trovato per "{{ $query }}".</p>
+                        <p class="text-secondary">Prova con altri termini.</p>
                     </div>
                 @endforelse
             </div>
         @endif
-
-        <div class="text-center mt-5">
-            <form action="{{ route('articles.search') }}" method="GET" class="d-flex justify-content-center">
-                <div class="search-wrapper" style="width: 100%; max-width: 400px;">
-                    <i class="bi bi-search search-icon"></i>
-                    <input class="form-control nav-search-input w-100" type="search" name="q"
-                           value="{{ $query }}" placeholder="Cerca articoli..." aria-label="Cerca">
-                </div>
-                <button class="btn btn-custom ms-2" type="submit">Cerca</button>
-            </form>
-        </div>
-
-        <div class="text-center mt-4">
-            <a href="{{ route('articles.index') }}" class="btn btn-custom">
-                <i class="bi bi-arrow-left me-2"></i>Tutti gli articoli
-            </a>
-        </div>
     </section>
 </x-layout>

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Laravel\Scout\Searchable;
 
-#[Fillable(['title', 'subtitle', 'body', 'image', 'user_id', 'category_id', 'is_accepted'])]
+#[Fillable(['title', 'subtitle', 'body', 'image', 'user_id', 'category_id', 'is_accepted', 'published_at'])]
 class Article extends Model
 {
     use Searchable;
@@ -17,7 +17,6 @@ class Article extends Model
             'id' => $this->id,
             'title' => $this->title,
             'subtitle' => $this->subtitle,
-            'body' => $this->body,
             'category' => $this->category->name,
         ];
     }
@@ -30,5 +29,12 @@ class Article extends Model
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'published_at' => 'datetime',
+        ];
     }
 }

@@ -33,8 +33,7 @@
                             <div class="mt-auto d-flex justify-content-between align-items-center">
 
                                 <p class="article-meta d-flex align-items-center flex-wrap mb-0">
-                                    {{ $article->created_at->format('d/m/Y') }}
-                                    •
+                                    {{ ($article->published_at ?? $article->created_at)->format('d/m/Y') }}
                                     <a href="{{ route('articles.byUser', $article->user) }}"
                                        class="text-light">{{ $article->user?->name ?? 'Anonimo' }}</a>
                                 </p>

@@ -47,7 +47,7 @@
                     </div>
                     <div class="mt-5 d-flex justify-content-center flex-column align-items-center">
                         <button type="submit" class="btn btn-custom">Registrati</button>
-                        <p class="mt-2">Sei già registrato?
+                        <p class="mt-3">Sei già registrato?
                             <a href="{{ route('login') }}" class="text-secondary">Clicca qui</a>
                         </p>
                     </div>

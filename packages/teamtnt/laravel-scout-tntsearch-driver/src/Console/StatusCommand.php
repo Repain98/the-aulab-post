@@ -2,11 +2,14 @@
 
 namespace TeamTNT\Scout\Console;
 
+use Closure;
+use Exception;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Events\Dispatcher;
 use Symfony\Component\Finder\Finder;
 use TeamTNT\TNTSearch\Exceptions\IndexNotFoundException;
 use TeamTNT\TNTSearch\TNTSearch;
+use Throwable;
 
 class StatusCommand extends Command
 {
@@ -89,9 +92,9 @@ class StatusCommand extends Command
             foreach ($configFiles->files() as $file) {
                 try {
                     require_once $file;
-                } catch (\Exception $e) {
+                } catch (Exception $e) {
                     // skiping if the file cannot be loaded
-                } catch (\Throwable $e) {
+                } catch (Throwable $e) {
                     // skiping if the file cannot be loaded
                 }
             }
@@ -130,7 +133,7 @@ class StatusCommand extends Command
     }
 
     /**
-     * @return \Closure
+     * @return Closure
      */
     private function isSearchableModel($trait)
     {

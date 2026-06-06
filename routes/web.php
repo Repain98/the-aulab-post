@@ -7,12 +7,10 @@ use App\Http\Controllers\RevisorController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicController::class, 'homepage'])->name('homepage');
-Route::get('/login', [PublicController::class, 'login'])->name('login');
-Route::get('/register', [PublicController::class, 'register'])->name('register');
-Route::resource('articles', ArticleController::class)->only(['index', 'create', 'store', 'show']);
+Route::get('/articles/search', [ArticleController::class, 'articleSearch'])->name('articles.search');
 Route::get('/articles/category/{category}', [ArticleController::class, 'byCategory'])->name('articles.byCategory');
-Route::get('/articles/search', [ArticleController::class, 'articlesSearch'])->name('articles.search');
 Route::get('/articles/user/{user}', [ArticleController::class, 'byUser'])->name('articles.byUser');
+Route::resource('articles', ArticleController::class)->only(['index', 'create', 'store', 'show']);
 Route::get('/careers', [PublicController::class, 'careers'])->name('careers');
 Route::post('/careers/submit', [PublicController::class, 'careersSubmit'])->name('careers.submit');
 

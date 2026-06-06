@@ -19,19 +19,19 @@
     <div class="container my-6">
         <div class="row justify-content-center">
             <div class="col-12 mb-6">
-                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-shield-lock me-2" style="color: var(--primary)"></i>Articoli
+                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-shield-lock me-2 icon-primary"></i>Articoli
                     da revisionare</h2>
                 <x-articles-table :articles="$unrevisionedArticles"/>
             </div>
 
             <div class="col-12 mb-6">
-                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-check-circle me-2" style="color: var(--primary)"></i>Articoli
+                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-check-circle me-2 icon-primary"></i>Articoli
                     pubblicati</h2>
                 <x-articles-table :articles="$acceptedArticles"/>
             </div>
 
             <div class="col-12">
-                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-pencil me-2" style="color: var(--primary)"></i>Articoli
+                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-pencil me-2 icon-primary"></i>Articoli
                     respinti</h2>
                 <x-articles-table :articles="$rejectedArticles"/>
             </div>

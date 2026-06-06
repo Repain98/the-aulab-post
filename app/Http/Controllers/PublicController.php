@@ -14,24 +14,14 @@ class PublicController extends Controller implements HasMiddleware
 {
     public static function middleware()
     {
-        return [new Middleware('auth', except: ['homepage', 'login', 'register'])];
+        return [new Middleware('auth', except: ['homepage'])];
     }
 
     public function homepage()
     {
-        $articles = Article::where('is_accepted', true)->orderBy('created_at', 'desc')->take(6)->get();
+        $articles = Article::where('is_accepted', true)->orderBy('published_at', 'desc')->take(6)->get();
 
         return view('welcome', compact('articles'));
-    }
-
-    public function login()
-    {
-        return view('auth.login');
-    }
-
-    public function register()
-    {
-        return view('auth.register');
     }
 
     public function careers()

@@ -16,7 +16,7 @@ class ArticleController extends Controller implements HasMiddleware
     public static function middleware()
     {
         return [
-            new Middleware('auth', except: ['index', 'show', 'byCategory', 'byUser', 'search']),
+            new Middleware('auth', except: ['index', 'show', 'byCategory', 'byUser', 'articleSearch']),
         ];
     }
 
@@ -25,7 +25,7 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function index()
     {
-        $articles = Article::where('is_accepted', true)->orderBy('created_at', 'desc')->get();
+        $articles = Article::where('is_accepted', true)->orderBy('published_at', 'desc')->get();
 
         return view('articles.index', compact('articles'));
     }
@@ -35,7 +35,7 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function byCategory(Category $category)
     {
-        $articles = $category->articles()->where('is_accepted', true)->orderBy('created_at', 'desc')->get();
+        $articles = $category->articles()->where('is_accepted', true)->orderBy('published_at', 'desc')->get();
 
         return view('articles.by-category', compact('category', 'articles'));
     }
@@ -45,7 +45,7 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function byUser(User $user)
     {
-        $articles = $user->articles()->where('is_accepted', true)->orderBy('created_at', 'desc')->get();
+        $articles = $user->articles()->where('is_accepted', true)->orderBy('published_at', 'desc')->get();
 
         return view('articles.by-user', compact('user', 'articles'));
     }
@@ -91,17 +91,6 @@ class ArticleController extends Controller implements HasMiddleware
         return redirect(route('homepage'))->with('message', 'Articolo registrato con successo');
     }
 
-    public function search(Request $request)
-    {
-        $query = $request->input('q');
-
-        $articles = blank($query)
-            ? collect()
-            : Article::search($query)->where('is_accepted', true)->orderBy('created_at', 'desc')->get();
-
-        return view('articles.search', compact('articles', 'query'));
-    }
-
     /**
      * Show the form for creating a new resource.
      */
@@ -128,5 +117,14 @@ class ArticleController extends Controller implements HasMiddleware
         //
     }
 
-    public function articlesSearch() {}
+    public function articleSearch(Request $request)
+    {
+        $query = $request->input('q');
+
+        $articles = blank($query)
+            ? collect()
+            : Article::search($query)->where('is_accepted', true)->orderBy('published_at', 'desc')->get();
+
+        return view('articles.search-index', compact('articles', 'query'));
+    }
 }

@@ -18,6 +18,7 @@ class RevisorController extends Controller
     public function acceptArticle(Article $article)
     {
         $article->is_accepted = true;
+        $article->published_at = now();
         $article->save();
 
         return redirect(route('revisor.dashboard'))->with('message', 'Articolo pubblicato');

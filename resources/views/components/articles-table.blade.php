@@ -3,11 +3,11 @@
 
         <thead>
         <tr>
-            <th scope="col">#</th>
-            <th scope="col">Titolo</th>
-            <th scope="col">Sottotitolo</th>
-            <th scope="col">Redattore</th>
-            <th scope="col">Azioni</th>
+            <th scope="col" style="width:6%">#</th>
+            <th scope="col" style="width:30%">Titolo</th>
+            <th scope="col" style="width:30%">Sottotitolo</th>
+            <th scope="col" style="width:16%">Redattore</th>
+            <th scope="col" style="width:18%">Azioni</th>
         </tr>
         </thead>
 

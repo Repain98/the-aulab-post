@@ -35,16 +35,16 @@ Piattaforma di news/blog sviluppata con Laravel 13 e Bootstrap 5.
 - Bottone accetta articolo
 - Bottone rifiuta articolo
 
-## Prossime Funzionalità
-
-### User Story 4 — Ricerca Full-Text `(in sviluppo)`
+### User Story 4 — Ricerca Full-Text
 
 - Implementazione della ricerca full-text
     - Ricerca per titolo
     - Ricerca per sottotitolo
     - Ricerca per categoria
 
-### User Story 5 — Tags e Categorie Dinamiche
+## Prossime Funzionalità
+
+### User Story 5 — Tags e Categorie Dinamiche `(in sviluppo)`
 
 - Creazione dei Tags
 - La relazione tra Tags e Articoli è N-a-N

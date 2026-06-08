@@ -13,40 +13,7 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <!-- DESKTOP (>= lg) -->
             <ul class="navbar-nav d-none d-lg-flex position-absolute start-50 top-50 translate-middle">
-                <li class="nav-item mx-2 mx-lg-3">
-                    <a class="nav-link nav-center-link fw-semibold{{ request()->routeIs('homepage') ? ' active' : '' }}"
-                       href="{{ route('homepage') }}">Home</a>
-                </li>
-                <li class="nav-item mx-2 mx-lg-3">
-                    <a class="nav-link nav-center-link fw-semibold{{ request()->routeIs('articles.index') ? ' active' : '' }}"
-                       href="{{ route('articles.index') }}">Articoli</a>
-                </li>
-                @auth
-                    @if (Auth::user()->is_writer || Auth::user()->is_admin)
-                        <li class="nav-item mx-2 mx-lg-3">
-                            <a class="nav-link nav-center-link fw-semibold{{ request()->routeIs('articles.create') ? ' active' : '' }}"
-                               href="{{ route('articles.create') }}">Scrivi</a>
-                        </li>
-                    @endif
-                    @if (Auth::user()->is_admin)
-                        <li class="nav-item mx-2 mx-lg-3">
-                            <a class="nav-link nav-center-link fw-semibold{{ request()->routeIs('admin.dashboard') ? ' active' : '' }}"
-                               href="{{ route('admin.dashboard') }}">Dashboard</a>
-                        </li>
-                    @endif
-                    @if (Auth::user()->is_revisor)
-                        <li class="nav-item mx-2 mx-lg-3">
-                            <a class="nav-link nav-center-link fw-semibold{{ request()->routeIs('revisor.dashboard') ? ' active' : '' }}"
-                               href="{{ route('revisor.dashboard') }}">Dashboard</a>
-                        </li>
-                    @endif
-                @endauth
-                @unless (Auth::check() && (Auth::user()->is_admin || Auth::user()->is_revisor || Auth::user()->is_writer))
-                    <li class="nav-item mx-2 mx-lg-3">
-                        <a class="nav-link nav-center-link fw-semibold{{ request()->routeIs('careers') ? ' active' : '' }}"
-                           href="{{ route('careers') }}">Lavora con noi</a>
-                    </li>
-                @endunless
+                @include('components.nav-items', ['itemClass' => 'mx-2 mx-lg-3'])
             </ul>
 
             <div class="d-none d-lg-flex align-items-center gap-2 gap-lg-3 ms-auto">
@@ -74,40 +41,7 @@
             <div class="d-lg-none">
                 <div class="d-flex align-items-start">
                     <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item mx-2">
-                            <a class="nav-link nav-center-link fw-semibold{{ request()->routeIs('homepage') ? ' active' : '' }}"
-                               href="{{ route('homepage') }}">Home</a>
-                        </li>
-                        <li class="nav-item mx-2">
-                            <a class="nav-link nav-center-link fw-semibold{{ request()->routeIs('articles.index') ? ' active' : '' }}"
-                               href="{{ route('articles.index') }}">Articoli</a>
-                        </li>
-                        @auth
-                            @if (Auth::user()->is_writer || Auth::user()->is_admin)
-                                <li class="nav-item mx-2">
-                                    <a class="nav-link nav-center-link fw-semibold{{ request()->routeIs('articles.create') ? ' active' : '' }}"
-                                       href="{{ route('articles.create') }}">Scrivi</a>
-                                </li>
-                            @endif
-                            @if (Auth::user()->is_admin)
-                                <li class="nav-item mx-2">
-                                    <a class="nav-link nav-center-link fw-semibold{{ request()->routeIs('admin.dashboard') ? ' active' : '' }}"
-                                       href="{{ route('admin.dashboard') }}">Dashboard</a>
-                                </li>
-                            @endif
-                            @if (Auth::user()->is_revisor)
-                                <li class="nav-item mx-2">
-                                    <a class="nav-link nav-center-link fw-semibold{{ request()->routeIs('revisor.dashboard') ? ' active' : '' }}"
-                                       href="{{ route('revisor.dashboard') }}">Dashboard</a>
-                                </li>
-                            @endif
-                        @endauth
-                        @unless (Auth::check() && (Auth::user()->is_admin || Auth::user()->is_revisor || Auth::user()->is_writer))
-                            <li class="nav-item mx-2">
-                                <a class="nav-link nav-center-link fw-semibold{{ request()->routeIs('careers') ? ' active' : '' }}"
-                                   href="{{ route('careers') }}">Lavora con noi</a>
-                            </li>
-                        @endunless
+                        @include('components.nav-items', ['itemClass' => 'mx-2'])
                     </ul>
 
                     <div class="d-flex flex-column align-items-end flex-shrink-0 ms-3" style="flex: 0 0 45%;">

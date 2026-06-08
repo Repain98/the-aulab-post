@@ -30,7 +30,7 @@
         </div>
     </header>
 
-    <section class="container my-6">
+    <section class="container" style="margin-top: 128px !important; margin-bottom: 110px !important;">
         <div class="row justify-content-center">
             <div class="col-12">
 

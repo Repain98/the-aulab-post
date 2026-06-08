@@ -1,6 +1,7 @@
 <x-layout>
 
-    <div class="container-fluid small-hero create-hero d-flex align-items-center justify-content-center text-center">
+    <div class="container-fluid small-hero d-flex align-items-center justify-content-center text-center"
+         style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=2070'); background-size: cover; background-position: center;">
         <div class="row justify-content-center">
             <div class="col-12">
                 <h1 class="display-1">Inserisci un articolo</h1>
@@ -9,7 +10,7 @@
         </div>
     </div>
 
-    <div class="container my-6">
+    <div class="container" style="margin-top: 128px !important; margin-bottom: 110px !important;">
         <div class="row justify-content-center">
             <div class="col-12 col-md-8">
                 <form action="{{ route('articles.store') }}" method="post" class="custom-form"
@@ -78,8 +79,8 @@
 
                     <div class="mb-3">
                         <label for="tags" class="form-label">Tags</label>
-                        <input type="text" name="tags" class="form-control" id="tags" value="{{ old('tags') }}">
-                        <span class="small text-muted fst-italic">Dividi ogni tag con una virgola</span>
+                        <input type="text" name="tags" class="form-control" id="tags" value="{{ old('tags') }}"
+                               placeholder="Dividi ogni tag con una virgola">
                         @error('tags')
                         <div class="alert alert-danger py-2 mt-1 mb-0">{{ $message }}</div>
                         @enderror

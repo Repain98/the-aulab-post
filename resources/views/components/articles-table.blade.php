@@ -21,7 +21,7 @@
                 <td class="text-start">{{ $article->subtitle }}</td>
                 <td>
                     @if($article->tags->isNotEmpty())
-                        <div style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                        <div class="line-clamp-2">
                             @foreach($article->tags as $tag)
                                 <span class="tag-badge-sm">#{{ $tag->name }}</span>
                             @endforeach

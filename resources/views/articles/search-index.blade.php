@@ -18,7 +18,7 @@
         </div>
     </div>
 
-    <section class="container my-6">
+    <section class="container" style="margin-top: 128px !important; margin-bottom: 110px !important;">
         @if ($query)
             <div class="row g-4">
 

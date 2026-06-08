@@ -8,7 +8,7 @@
         </div>
     </div>
 
-    <div class="container my-6">
+    <div class="container" style="margin-top: 128px !important; margin-bottom: 110px !important;">
         <div class="row justify-content-center align-items-md-center">
 
             <div class="col-12 col-md-6">
@@ -65,22 +65,22 @@
 
             <div class="col-12 col-md-6 px-4 py-4 px-md-5">
                 <div class="mb-6">
-                    <h2><i class="bi bi-shield-lock me-2" style="color: var(--primary)"></i> Lavora come <span
-                            style="color: var(--primary)">amministratore</span></h2>
+                    <h2><i class="bi bi-shield-lock me-2 icon-primary"></i> Lavora come <span
+                            class="icon-primary">amministratore</span></h2>
                     <p class="mb-0" style="max-width: 38ch">Scegliendo di lavorare come amministratore, ti occuperai di
                         gestire le richieste di lavoro e di aggiungere e modificare le categorie.</p>
                 </div>
 
                 <div class="mb-6">
-                    <h2><i class="bi bi-check-circle me-2" style="color: var(--primary)"></i> Lavora come <span
-                            style="color: var(--primary)">revisore</span></h2>
+                    <h2><i class="bi bi-check-circle me-2 icon-primary"></i> Lavora come <span
+                            class="icon-primary">revisore</span></h2>
                     <p class="mb-0" style="max-width: 38ch">Scegliendo di lavorare come revisore, deciderai se un
                         articolo può essere pubblicato o meno in piattaforma.</p>
                 </div>
 
                 <div>
-                    <h2><i class="bi bi-pencil me-2" style="color: var(--primary)"></i> Lavora come <span
-                            style="color: var(--primary)">redattore</span></h2>
+                    <h2><i class="bi bi-pencil me-2 icon-primary"></i> Lavora come <span
+                            class="icon-primary">redattore</span></h2>
                     <p class="mb-0" style="max-width: 38ch">Scegliendo di lavorare come redattore, potrai scrivere gli
                         articoli che saranno pubblicati.</p>
                 </div>

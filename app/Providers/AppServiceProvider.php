@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Category;
+use App\Models\Tag;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -35,6 +36,11 @@ class AppServiceProvider extends ServiceProvider
                 'Economia' => 'https://plus.unsplash.com/premium_photo-1681487769650-a0c3fbaed85a',
             ];
             View::share(['heroImages' => $heroImages]);
+        }
+
+        if (Schema::hasTable('tags')) {
+            $tags = Tag::all();
+            View::share(['tags' => $tags]);
         }
     }
 }

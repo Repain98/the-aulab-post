@@ -20,7 +20,9 @@
     @endif
 
     @if (session('alert'))
-        <div class="alert alert-danger">{{ session('alert') }}</div>
+        <div class="container mt-4">
+            <div class="alert alert-danger">{{ session('alert') }}</div>
+        </div>
     @endif
 
     <section class="container my-6">

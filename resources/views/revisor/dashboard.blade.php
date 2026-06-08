@@ -16,7 +16,7 @@
         </div>
     @endif
 
-    <div class="container my-6">
+    <div class="container" style="margin-top: 128px !important; margin-bottom: 0 !important;">
         <div class="row justify-content-center">
             <div class="col-12 mb-6">
                 <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-shield-lock me-2 icon-primary"></i>Articoli
@@ -30,7 +30,7 @@
                 <x-articles-table :articles="$acceptedArticles"/>
             </div>
 
-            <div class="col-12">
+            <div class="col-12" style="margin-bottom: 110px !important;">
                 <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-pencil me-2 icon-primary"></i>Articoli
                     respinti</h2>
                 <x-articles-table :articles="$rejectedArticles"/>

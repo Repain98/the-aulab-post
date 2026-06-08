@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Tag;
 use App\Models\User;
+use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
@@ -11,6 +13,7 @@ class AdminController extends Controller
         $adminRequests = User::where('is_admin', null)->get();
         $revisorRequests = User::where('is_revisor', null)->get();
         $writerRequests = User::where('is_writer', null)->get();
+
         return view('admin.dashboard', compact('adminRequests', 'revisorRequests', 'writerRequests'));
     }
 
@@ -18,6 +21,7 @@ class AdminController extends Controller
     {
         $user->is_admin = true;
         $user->save();
+
         return redirect(route('admin.dashboard'))->with('message', "Hai reso $user->name amministratore");
     }
 
@@ -25,6 +29,7 @@ class AdminController extends Controller
     {
         $user->is_revisor = true;
         $user->save();
+
         return redirect(route('admin.dashboard'))->with('message', "Hai reso $user->name revisore");
 
     }
@@ -33,7 +38,26 @@ class AdminController extends Controller
     {
         $user->is_writer = true;
         $user->save();
+
         return redirect(route('admin.dashboard'))->with('message', "Hai reso $user->name redattore");
 
+    }
+
+    public function editTag(Request $request, Tag $tag)
+    {
+        $request->validate(['name' => 'required|unique:tags']);
+        $tag->update(['name' => strtolower($request->name)]);
+
+        return redirect()->back()->with('message', 'Tag aggiornato correttamente');
+    }
+
+    public function deleteTag(Tag $tag)
+    {
+        foreach ($tag->articles as $article) {
+            $article->tags()->detach($tag);
+        }
+        $tag->delete();
+
+        return redirect()->back()->with('message', 'Tag eliminato correttamente');
     }
 }

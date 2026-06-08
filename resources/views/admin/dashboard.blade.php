@@ -5,7 +5,8 @@
         <div class="row justify-content-center">
             <div class="col-12">
                 <h1 class="display-1">Dashboard Amministratore</h1>
-                <p class="hero-subtitle mx-auto">Bentornato, {{ Auth::user()->name }}. Gestisci le richieste di lavoro.</p>
+                <p class="hero-subtitle mx-auto">Bentornato, {{ Auth::user()->name }}. Gestisci le richieste di
+                    lavoro.</p>
             </div>
         </div>
     </div>
@@ -20,21 +21,28 @@
         </div>
     @endif
 
-    <div class="container my-6">
+    <div class="container" style="margin-top: 128px !important; margin-bottom: 0 !important;">
         <div class="row justify-content-center">
             <div class="col-12 mb-6">
-                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-shield-lock me-2 icon-primary"></i>Richieste per amministratore</h2>
+                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-shield-lock me-2 icon-primary"></i>Richieste per
+                    amministratore</h2>
                 <x-requests-table :roleRequests="$adminRequests" role="admin"/>
             </div>
 
             <div class="col-12 mb-6">
-                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-check-circle me-2 icon-primary"></i>Richieste per revisore</h2>
+                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-check-circle me-2 icon-primary"></i>Richieste per revisore
+                </h2>
                 <x-requests-table :roleRequests="$revisorRequests" role="revisor"/>
             </div>
 
-            <div class="col-12">
+            <div class="col-12 mb-6">
                 <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-pencil me-2 icon-primary"></i>Richieste per redattore</h2>
                 <x-requests-table :roleRequests="$writerRequests" role="writer"/>
+            </div>
+
+            <div class="col-12" style="margin-bottom: 110px !important;">
+                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-tags me-2 icon-primary"></i>Tutti i tags</h2>
+                <x-metainfo-table :metaInfos="$tags" metaType="tags"/>
             </div>
         </div>
     </div>

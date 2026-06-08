@@ -13,11 +13,14 @@
                            class="category-badge text-capitalize mb-4 d-inline-block">
                             {{ $article->category->name }}
                         </a>
+
+                        <h1 class="hero-title fs-1 mb-4">{{ $article->title }}</h1>
+
+                        <p class="hero-subtitle">{{ $article->subtitle }}</p>
+
+                    @else
+                        <p class="small text-muted">Nessuna categoria</p>
                     @endif
-
-                    <h1 class="hero-title fs-1 mb-4">{{ $article->title }}</h1>
-
-                    <p class="hero-subtitle">{{ $article->subtitle }}</p>
 
                     <div class="article-meta d-flex align-items-center flex-wrap justify-content-center mt-4">
                         <span>{{ ($article->published_at ?? $article->created_at)->format('d/m/Y') }}</span>

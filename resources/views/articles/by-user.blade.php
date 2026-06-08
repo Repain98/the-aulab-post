@@ -30,6 +30,8 @@
                                        class="category-badge text-capitalize d-inline-block">{{ $article->category->name }}
                                     </a>
                                 </div>
+                            @else
+                                <p class="small text-muted">Nessuna categoria</p>
                             @endif
 
                             <h3 class="article-title">{{ $article->title }}</h3>

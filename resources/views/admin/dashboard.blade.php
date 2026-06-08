@@ -40,9 +40,14 @@
                 <x-requests-table :roleRequests="$writerRequests" role="writer"/>
             </div>
 
-            <div class="col-12" style="margin-bottom: 110px !important;">
+            <div class="col-12 mb-6">
                 <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-tags me-2 icon-primary"></i>Tutti i tags</h2>
                 <x-metainfo-table :metaInfos="$tags" metaType="tags"/>
+            </div>
+
+            <div class="col-12" style="margin-bottom: 110px !important;">
+                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-bookmarks me-2 icon-primary"></i>Tutte le categorie</h2>
+                <x-metainfo-table :metaInfos="$categories" metaType="categorie"/>
             </div>
         </div>
     </div>

@@ -1,7 +1,7 @@
 <x-layout>
 
-    <div class="container-fluid small-hero d-flex align-items-center justify-content-center text-center"
-         style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=2070'); background-size: cover; background-position: center;">
+    <div class="container-fluid small-hero hero-base d-flex align-items-center justify-content-center text-center"
+         style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=2070');">
         <div class="row justify-content-center">
             <div class="col-12">
                 <h1 class="display-1">Dashboard Revisore</h1>
@@ -16,7 +16,7 @@
         </div>
     @endif
 
-    <div class="container" style="margin-top: 128px !important; margin-bottom: 0 !important;">
+    <div class="container page-section-no-bottom">
         <div class="row justify-content-center">
             <div class="col-12 mb-6">
                 <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-shield-lock me-2 icon-primary"></i>Articoli
@@ -30,7 +30,7 @@
                 <x-articles-table :articles="$acceptedArticles"/>
             </div>
 
-            <div class="col-12" style="margin-bottom: 110px !important;">
+            <div class="col-12 mb-section">
                 <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-pencil me-2 icon-primary"></i>Articoli
                     respinti</h2>
                 <x-articles-table :articles="$rejectedArticles"/>

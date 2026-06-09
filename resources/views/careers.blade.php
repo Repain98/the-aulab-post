@@ -1,5 +1,5 @@
 <x-layout>
-    <div class="container-fluid small-hero careers-hero d-flex align-items-center justify-content-center text-center">
+    <div class="container-fluid small-hero hero-base careers-hero d-flex align-items-center justify-content-center text-center">
         <div class="row justify-content-center">
             <div class="col-12">
                 <h1 class="display-1">Lavora con noi</h1>
@@ -8,7 +8,7 @@
         </div>
     </div>
 
-    <div class="container" style="margin-top: 128px !important; margin-bottom: 110px !important;">
+    <div class="container page-section">
         <div class="row justify-content-center align-items-md-center">
 
             <div class="col-12 col-md-6">
@@ -19,13 +19,13 @@
                         <label for="role" class="form-label">Per quale ruolo ti stai candidando?</label>
                         <select name="role" id="role" class="form-select" required>
                             <option value="" selected disabled hidden>Seleziona il ruolo</option>
-                            @if (!Auth::user()->is_admin)
+                            @if (Auth::user()->is_admin === false)
                                 <option value="admin" @selected(old('role') == 'admin')>Amministratore</option>
                             @endif
-                            @if (!Auth::user()->is_revisor)
+                            @if (Auth::user()->is_revisor === false)
                                 <option value="revisor" @selected(old('role') == 'revisor')>Revisore</option>
                             @endif
-                            @if (!Auth::user()->is_writer)
+                            @if (Auth::user()->is_writer === false)
                                 <option value="writer" @selected(old('role') == 'writer')>Redattore</option>
                             @endif
                         </select>

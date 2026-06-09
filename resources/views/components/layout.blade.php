@@ -15,6 +15,8 @@
     <link rel="manifest" href="/site.webmanifest">
 
     <title>The Aulab Post</title>
+
+    {{ $metadata ?? '' }}
 </head>
 
 <body>

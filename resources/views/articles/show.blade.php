@@ -1,9 +1,15 @@
 <x-layout>
 
+    <x-slot:metadata>
+        @if ($article->tags->isNotEmpty())
+            <meta name="keywords" content="{{ $article->tags->pluck('name')->implode(', ') }}">
+        @endif
+    </x-slot:metadata>
+
     @php $heroImage = $heroImages[$article->category?->name] ?? $heroImages['Tech']; @endphp
 
-    <header class="small-hero d-flex align-items-center justify-content-center text-center"
-            style="background-image:linear-gradient(rgba(15,17,21,0.8), rgba(15,17,21,0.95)), url('{{ $heroImage }}'); background-size: cover; background-position: center;">
+    <header class="small-hero hero-base d-flex align-items-center justify-content-center text-center"
+            style="background-image:linear-gradient(rgba(15,17,21,0.8), rgba(15,17,21,0.95)), url('{{ $heroImage }}');">
         <div class="container">
             <div class="row justify-content-center text-center">
                 <div class="col-12 col-lg-8">
@@ -33,7 +39,7 @@
         </div>
     </header>
 
-    <section class="container" style="margin-top: 128px !important; margin-bottom: 110px !important;">
+    <section class="container page-section">
         <div class="row justify-content-center">
             <div class="col-12">
 
@@ -84,7 +90,7 @@
                     </div>
                 @endif
 
-                <div class="text-center" style="margin-top: 4rem;">
+                <div class="text-center mt-section">
                     <a href="{{ route('articles.index') }}" class="btn btn-custom">
                         <i class="bi bi-arrow-left me-2"></i>Torna agli articoli
                     </a>

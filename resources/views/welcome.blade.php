@@ -1,6 +1,6 @@
 <x-layout>
 
-    <header class="hero-section d-flex align-items-center position-relative">
+    <header class="hero-section hero-base d-flex align-items-center position-relative">
         <div class="container h-100">
             <div class="row h-100 justify-content-center align-items-center text-center">
                 <div class="col-12 col-lg-8">

@@ -1,5 +1,5 @@
 <x-layout>
-    <div class="container-fluid small-hero auth-hero d-flex align-items-center justify-content-center text-center">
+    <div class="container-fluid small-hero hero-base auth-hero d-flex align-items-center justify-content-center text-center">
         <div class="row justify-content-center">
             <div class="col-12">
                 <h1 class="display-1">Accedi</h1>

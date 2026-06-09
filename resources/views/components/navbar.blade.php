@@ -20,7 +20,7 @@
                 <form action="{{ route('articles.search') }}" method="GET" class="d-none d-lg-block me-lg-4" role="search">
                     <div class="search-expand">
                         <i class="bi bi-search search-expand-icon"></i>
-                         <input class="form-control search-expand-input" type="search" name="q"
+                         <input class="form-control search-input search-expand-input" type="search" name="q"
                                placeholder="Cerca articoli..." aria-label="Cerca">
                     </div>
                 </form>
@@ -47,7 +47,7 @@
                     <div class="d-flex flex-column align-items-end flex-shrink-0 ms-3" style="flex: 0 0 45%;">
                         <form action="{{ route('articles.search') }}" method="GET" class="search-wrapper mt-3 w-75">
                             <i class="bi bi-search search-icon"></i>
-                            <input class="form-control nav-search-input" type="search" name="q"
+                            <input class="form-control search-input nav-search-input" type="search" name="q"
                                    placeholder="Cerca articoli..." aria-label="Cerca">
                         </form>
 

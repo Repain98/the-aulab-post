@@ -26,10 +26,8 @@
                             @csrf
                             @method('put')
                             <input type="text" value="{{ $metaInfo->name }}" name="name" placeholder="Nuovo nome"
-                                   class="form-control form-control-sm"
-                                   style="height: 42px !important;">
-                            <button type="submit" class="btn btn-outline-light btn-sm fw-semibold"
-                                    style="height: 42px !important;">Modifica
+                                   class="form-control form-control-sm h-42">
+                            <button type="submit" class="btn btn-outline-light btn-sm fw-semibold h-42">Modifica
                             </button>
                         </form>
                     </td>
@@ -38,8 +36,7 @@
                         <form action="{{ route('admin.deleteTag', ['tag' => $metaInfo]) }}" method="post">
                             @csrf
                             @method('delete')
-                            <button type="submit" class="btn btn-reject btn-sm"
-                                    style="height: 42px !important;">Elimina
+                            <button type="submit" class="btn btn-reject btn-sm h-42">Elimina
                             </button>
                         </form>
                     </td>
@@ -52,9 +49,8 @@
                             @method('put')
                             <input type="text" value="{{ $metaInfo->name }}" name="name"
                                    placeholder="Nuovo nome"
-                                   class="form-control form-control-sm" style="height: 42px !important;">
-                            <button type="submit" class="btn btn-outline-light btn-sm fw-semibold"
-                                    style="height: 42px !important;">Modifica
+                                   class="form-control form-control-sm h-42">
+                            <button type="submit" class="btn btn-outline-light btn-sm fw-semibold h-42">Modifica
                             </button>
                         </form>
                     </td>
@@ -63,8 +59,7 @@
                         <form action="{{ route('admin.deleteCategory', ['category' => $metaInfo]) }}" method="post">
                             @csrf
                             @method('delete')
-                            <button type="submit" class="btn btn-reject btn-sm"
-                                    style="height: 42px !important;">Elimina
+                            <button type="submit" class="btn btn-reject btn-sm h-42">Elimina
                             </button>
                         </form>
                     </td>

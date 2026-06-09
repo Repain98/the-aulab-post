@@ -1,7 +1,7 @@
 <x-layout>
 
-    <div class="container-fluid small-hero d-flex align-items-center justify-content-center text-center"
-         style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('https://images.unsplash.com/photo-1743796055664-3473eedab36e?q=80&w=2070'); background-size: cover; background-position: center;">
+    <div class="container-fluid small-hero hero-base d-flex align-items-center justify-content-center text-center"
+         style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('https://images.unsplash.com/photo-1743796055664-3473eedab36e?q=80&w=2070');">
         <div class="row justify-content-center">
             <div class="col-12">
 
@@ -18,7 +18,7 @@
         </div>
     </div>
 
-    <section class="container" style="margin-top: 128px !important; margin-bottom: 110px !important;">
+    <section class="container page-section">
         @if ($query)
             <div class="row g-4">
 

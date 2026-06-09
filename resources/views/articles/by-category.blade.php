@@ -2,8 +2,8 @@
 
     @php $heroImage = $heroImages[$category->name] ?? $heroImages['Tech']; @endphp
 
-    <div class="container-fluid small-hero d-flex align-items-center justify-content-center text-center"
-         style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('{{ $heroImage }}'); background-size: cover; background-position: center;">
+    <div class="container-fluid small-hero hero-base d-flex align-items-center justify-content-center text-center"
+         style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('{{ $heroImage }}');">
         <div class="row justify-content-center">
             <div class="col-12">
                 <h1 class="display-1 text-capitalize">{{ $category->name }}</h1>
@@ -13,7 +13,7 @@
         </div>
     </div>
 
-    <section class="container" style="margin-top: 128px !important; margin-bottom: 110px !important;">
+    <section class="container page-section">
         <div class="row g-4">
 
             @forelse ($articles as $article)

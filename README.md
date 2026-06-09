@@ -1,6 +1,6 @@
-# The Aulab Post
+# <center>The Aulab Post</center>
 
-Piattaforma di news/blog sviluppata con Laravel 13 e Bootstrap 5.
+<center>Piattaforma di news/blog sviluppata con Laravel 13 e Bootstrap 5.</center>
 
 ## Funzionalità Implementate
 
@@ -42,9 +42,7 @@ Piattaforma di news/blog sviluppata con Laravel 13 e Bootstrap 5.
     - Ricerca per sottotitolo
     - Ricerca per categoria
 
-## Prossime Funzionalità
-
-### User Story 5 — Tags e Categorie Dinamiche `(in sviluppo)`
+### User Story 5 — Tags e Categorie Dinamiche
 
 - Creazione dei Tags
 - La relazione tra Tags e Articoli è N-a-N
@@ -53,8 +51,11 @@ Piattaforma di news/blog sviluppata con Laravel 13 e Bootstrap 5.
   <br><br>
   EXTRA:
 - Richiamare i tags nei metadati della pagina di dettaglio
+  <br><br>
 
-### User Story 6 — Writer Dashboard
+## Prossime Funzionalità
+
+### User Story 6 — Writer Dashboard  `(in sviluppo)`
 
 - Creazione di una dashboard dedicata ai writer
 - Permettere solo al writer specifico la modifica di un articolo
@@ -69,12 +70,14 @@ Piattaforma di news/blog sviluppata con Laravel 13 e Bootstrap 5.
 
 - Slug del titolo nell’uri della pagina di dettaglio
 - Calcolo dei minuti di lettura dell’articolo
+  <br><br>
 
 ## Stack Tecnologico
 
 - **Frontend:** Bootstrap 5, Bootstrap Icons, Vite
 - **Backend:** PHP 8.3+, Laravel 13, Laravel Fortify
 - **Database:** MySQL
+  <br><br>
 
 ## Installazione
 

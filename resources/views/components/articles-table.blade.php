@@ -17,8 +17,8 @@
 
             <tr>
                 <th scope="row">{{ $article->id }}</th>
-                <td class="text-start">{{ $article->title }}</td>
-                <td class="text-start">{{ $article->subtitle }}</td>
+                <td>{{ $article->title }}</td>
+                <td>{{ $article->subtitle }}</td>
                 <td>
                     @if($article->tags->isNotEmpty())
                         <div class="line-clamp-2">

@@ -10,6 +10,7 @@
             </div>
         </div>
     </div>
+
     @if(session('message'))
         <div class="container mt-4">
             <div class="alert alert-success">{{ session('message') }}</div>
@@ -19,20 +20,23 @@
     <div class="container page-section-no-bottom">
         <div class="row justify-content-center">
             <div class="col-12 mb-6">
-                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-shield-lock me-2 icon-primary"></i>Articoli
-                    da revisionare</h2>
+                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-pencil me-2 icon-primary"></i>Articoli
+                    da revisionare
+                </h2>
                 <x-articles-table :articles="$unrevisionedArticles"/>
             </div>
 
             <div class="col-12 mb-6">
                 <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-check-circle me-2 icon-primary"></i>Articoli
-                    pubblicati</h2>
+                    pubblicati
+                </h2>
                 <x-articles-table :articles="$acceptedArticles"/>
             </div>
 
             <div class="col-12 mb-section">
-                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-pencil me-2 icon-primary"></i>Articoli
-                    respinti</h2>
+                <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-x-circle me-2 icon-primary"></i>Articoli
+                    respinti
+                </h2>
                 <x-articles-table :articles="$rejectedArticles"/>
             </div>
         </div>

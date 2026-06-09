@@ -4,10 +4,10 @@
         <thead>
         <tr>
             <th scope="col" style="width:8%">#</th>
-            <th scope="col" style="width:24%">Nome</th>
-            <th scope="col" style="width:40%">Articoli collegati</th>
-            <th scope="col" style="width:28%">Aggiorna</th>
-            <th scope="col" style="width:28%">Cancella</th>
+            <th scope="col" style="width:20%">Nome</th>
+            <th scope="col" style="width:28%">Articoli collegati</th>
+            <th scope="col" style="width:24%">Aggiorna</th>
+            <th scope="col" style="width:20%">Cancella</th>
         </tr>
         </thead>
 

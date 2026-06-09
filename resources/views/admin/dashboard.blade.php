@@ -47,6 +47,14 @@
 
             <div class="col-12" style="margin-bottom: 110px !important;">
                 <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-bookmarks me-2 icon-primary"></i>Tutte le categorie</h2>
+
+                <form action="{{ route('admin.storeCategory') }}" method="post" class="d-flex gap-3 mb-4">
+                    @csrf
+                    <input type="text" name="name" placeholder="Nuova categoria" class="form-control form-control-sm"
+                           style="max-width: 260px; height: 42px !important;">
+                    <button type="submit" class="btn btn-custom">Inserisci</button>
+                </form>
+
                 <x-metainfo-table :metaInfos="$categories" metaType="categorie"/>
             </div>
         </div>

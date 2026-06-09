@@ -47,7 +47,7 @@ class AdminController extends Controller
     public function editTag(Request $request, Tag $tag)
     {
         $request->validate(['name' => 'required|unique:tags']);
-        $tag->update(['name' => strtolower($request->name)]);
+        $tag->update(['name' => $request->name]);
 
         return redirect()->back()->with('message', 'Tag aggiornato correttamente');
     }
@@ -65,13 +65,23 @@ class AdminController extends Controller
     public function editCategory(Request $request, Category $category)
     {
         $request->validate(['name' => 'required|unique:categories',]);
-        $category->update(['name' => strtolower($request->name),]);
+        $category->update(['name' => $request->name,]);
+
         return redirect()->back()->with('message', 'Categoria aggiornata correttamente');
     }
 
     public function deleteCategory(Category $category)
     {
         $category->delete();
+
         return redirect()->back()->with('message', 'Categoria eliminata correttamente');
+    }
+
+    public function storeCategory(Request $request)
+    {
+        $request->validate(['name' => 'required|unique:categories']);
+        Category::create(['name' => $request->name]);
+
+        return redirect()->back()->with('message', 'Categoria inserita correttamente');
     }
 }

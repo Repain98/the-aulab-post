@@ -10,7 +10,8 @@ Route::get('/', [PublicController::class, 'homepage'])->name('homepage');
 Route::get('/articles/search', [ArticleController::class, 'articleSearch'])->name('articles.search');
 Route::get('/articles/category/{category}', [ArticleController::class, 'byCategory'])->name('articles.byCategory');
 Route::get('/articles/user/{user}', [ArticleController::class, 'byUser'])->name('articles.byUser');
-Route::resource('articles', ArticleController::class)->only(['index', 'create', 'show']);
+Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create')->middleware('writer');
+Route::resource('articles', ArticleController::class)->only(['index', 'show']);
 Route::get('/careers', [PublicController::class, 'careers'])->name('careers');
 Route::post('/careers/submit', [PublicController::class, 'careersSubmit'])->name('careers.submit');
 
@@ -23,6 +24,7 @@ Route::middleware('admin')->group(function () {
     Route::delete('/admin/delete/tag/{tag}', [AdminController::class, 'deleteTag'])->name('admin.deleteTag');
     Route::put('/admin/edit/category/{category}', [AdminController::class, 'editCategory'])->name('admin.editCategory');
     Route::delete('/admin/delete/category/{category}', [AdminController::class, 'deleteCategory'])->name('admin.deleteCategory');
+    Route::post('/admin/category/store', [AdminController::class, 'storeCategory'])->name('admin.storeCategory');
 });
 
 Route::middleware('revisor')->group(function () {
@@ -33,6 +35,5 @@ Route::middleware('revisor')->group(function () {
 });
 
 Route::middleware('writer')->group(function () {
-    Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create');
     Route::post('/articles/store', [ArticleController::class, 'store'])->name('articles.store');
 });

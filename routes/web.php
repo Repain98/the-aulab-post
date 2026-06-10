@@ -40,4 +40,5 @@ Route::middleware('writer')->group(function () {
     Route::get('/writer/dashboard', [WriterController::class, 'dashboard'])->name('writer.dashboard');
     Route::get('/articles/edit/{article}', [ArticleController::class, 'edit'])->name('articles.edit');
     Route::put('/articles/update/{article}', [ArticleController::class, 'update'])->name('articles.update');
+    Route::delete('/articles/destroy/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy');
 });

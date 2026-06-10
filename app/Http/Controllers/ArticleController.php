@@ -84,7 +84,7 @@ class ArticleController extends Controller implements HasMiddleware
             'title' => 'required|min:5|unique:articles,title,' . $article->id,
             'subtitle' => 'required|min:5',
             'body' => 'required|min:10',
-            'image' => 'image',
+            'image' => 'image|mimes:jpeg,png,webp|max:2048',
             'category' => 'required',
             'tags' => 'required',
         ]);
@@ -97,7 +97,7 @@ class ArticleController extends Controller implements HasMiddleware
         ]);
 
         if ($request->image) {
-            Storage::delete($article->image);
+            Storage::disk('public')->delete($article->image);
             $article->update([
                 'image' => $request->file('image')->store('images', 'public'),
             ]);
@@ -171,7 +171,15 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function destroy(Article $article)
     {
-        //
+        if (Auth::user()->id !== $article->user_id) {
+            return redirect()->route('homepage')->with('alert', 'Accesso non consentito');
+        }
+
+        $article->tags()->detach();
+
+        $article->delete();
+
+        return redirect()->back()->with('message', 'Articolo eliminato con successo');
     }
 
     public function articleSearch(Request $request)

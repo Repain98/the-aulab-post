@@ -40,7 +40,11 @@
                                class="btn btn-outline-light btn-sm fw-semibold d-inline-flex align-items-center justify-content-center"
                                style="width: 45%; padding: 0.4rem 0.9rem;">Modifica</a>
                             <span style="width: 10%;"></span>
-                            <form action="#" method="#" class="m-0" style="width: 45%;">
+                            <form action="{{ route('articles.destroy', $article) }}" method="post" class="m-0"
+                                  style="width: 45%;">
+
+                                @csrf
+                                @method('delete')
                                 <button type="submit"
                                         class="btn btn-reject btn-sm w-100 d-flex align-items-center justify-content-center"
                                         style="padding: 0.4rem 0.9rem;">Elimina

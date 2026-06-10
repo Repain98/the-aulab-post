@@ -11,6 +11,7 @@ use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ArticleController extends Controller implements HasMiddleware
 {
@@ -81,12 +82,12 @@ class ArticleController extends Controller implements HasMiddleware
         }
 
         $request->validate([
-            'title' => 'required|min:5|unique:articles,title,'.$article->id,
+            'title' => 'required|min:5|unique:articles,title,' . $article->id,
             'subtitle' => 'required|min:5',
             'body' => 'required|min:10',
             'image' => 'image|mimes:jpeg,png,webp|max:2048',
             'category' => 'required',
-            'tags' => 'required',
+            'tags' => 'nullable|string|max:255',
         ]);
 
         $article->update([
@@ -96,6 +97,7 @@ class ArticleController extends Controller implements HasMiddleware
             'category_id' => $request->category,
             'is_accepted' => null,
             'published_at' => null,
+            'slug' => Str::slug($request->title),
         ]);
 
         if ($request->image) {
@@ -144,6 +146,7 @@ class ArticleController extends Controller implements HasMiddleware
             'image' => $request->file('image')->store('images', 'public'),
             'category_id' => $request->category,
             'user_id' => Auth::user()->id,
+            'slug' => Str::slug($request->title),
         ]);
 
         if ($request->filled('tags')) {

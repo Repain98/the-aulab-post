@@ -23,7 +23,7 @@
                 <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-pencil me-2 icon-primary"></i>Articoli
                     da revisionare
                 </h2>
-                <x-articles-table :articles="$unrevisionedArticles"/>
+                <x-articles-table :articles="$unreviewedArticles"/>
             </div>
 
             <div class="col-12 s-mb-6">

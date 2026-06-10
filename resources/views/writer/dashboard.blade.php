@@ -20,7 +20,7 @@
         <div class="row justify-content-center">
             <div class="col-12 s-mb-6">
                 <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-pencil me-2 icon-primary"></i>Articoli in attesa</h2>
-                <x-writer-articles-table :articles="$unrevisionedArticles"/>
+                <x-writer-articles-table :articles="$unreviewedArticles"/>
             </div>
 
             <div class="col-12 s-mb-6">

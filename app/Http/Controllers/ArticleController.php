@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class ArticleController extends Controller implements HasMiddleware
 {
@@ -63,7 +64,61 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function edit(Article $article)
     {
-        //
+        if (Auth::user()->id == $article->user_id) {
+            return view('articles.edit', compact('article'));
+        }
+
+        return redirect()->route('homepage')->with('alert', 'Accesso non consentito');
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, Article $article)
+    {
+        if (Auth::user()->id !== $article->user_id) {
+            return redirect()->route('homepage')->with('alert', 'Accesso non consentito');
+        }
+
+        $request->validate([
+            'title' => 'required|min:5|unique:articles,title,' . $article->id,
+            'subtitle' => 'required|min:5',
+            'body' => 'required|min:10',
+            'image' => 'image',
+            'category' => 'required',
+            'tags' => 'required',
+        ]);
+
+        $article->update([
+            'title' => $request->title,
+            'subtitle' => $request->subtitle,
+            'body' => $request->body,
+            'category_id' => $request->category,
+        ]);
+
+        if ($request->image) {
+            Storage::delete($article->image);
+            $article->update([
+                'image' => $request->file('image')->store('images', 'public'),
+            ]);
+        }
+
+        $tags = explode(',', $request->tags);
+
+        foreach ($tags as $i => $tag) {
+            $tags[$i] = trim($tag);
+        }
+
+        $newTags = [];
+
+        foreach ($tags as $tag) {
+            $newTag = Tag::updateOrCreate(['name' => strtolower($tag)]);
+            $newTags[] = $newTag->id;
+        }
+
+        $article->tags()->sync($newTags);
+
+        return redirect(route('writer.dashboard'))->with('message', 'Articolo modificato con successo');
     }
 
     /**
@@ -109,14 +164,6 @@ class ArticleController extends Controller implements HasMiddleware
         $categories = Category::all();
 
         return view('articles.create', compact('categories'));
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Article $article)
-    {
-        //
     }
 
     /**

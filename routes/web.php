@@ -38,4 +38,6 @@ Route::middleware('revisor')->group(function () {
 Route::middleware('writer')->group(function () {
     Route::post('/articles/store', [ArticleController::class, 'store'])->name('articles.store');
     Route::get('/writer/dashboard', [WriterController::class, 'dashboard'])->name('writer.dashboard');
+    Route::get('/articles/edit/{article}', [ArticleController::class, 'edit'])->name('articles.edit');
+    Route::put('/articles/update/{article}', [ArticleController::class, 'update'])->name('articles.update');
 });

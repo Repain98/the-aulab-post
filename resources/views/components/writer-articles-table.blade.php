@@ -32,12 +32,19 @@
                 <td>{{ $article->created_at->format('d/m/y') }}</td>
                 <td>
                     <div class="d-flex flex-column align-items-center" style="width: fit-content; margin: 0 auto;">
-                        <a href="{{ route('articles.show', $article) }}" class="btn btn-custom btn-sm d-flex align-items-center justify-content-center mb-3" style="width: 65%;">Leggi</a>
+                        <a href="{{ route('articles.show', $article) }}"
+                           class="btn btn-custom btn-sm d-flex align-items-center justify-content-center mb-3"
+                           style="width: 65%;">Leggi</a>
                         <div class="d-flex" style="width: 100%;">
-                            <a href="#" class="btn btn-outline-light btn-sm fw-semibold d-inline-flex align-items-center justify-content-center" style="width: 45%; padding: 0.4rem 0.9rem;">Modifica</a>
+                            <a href="{{ route('articles.edit', $article) }}"
+                               class="btn btn-outline-light btn-sm fw-semibold d-inline-flex align-items-center justify-content-center"
+                               style="width: 45%; padding: 0.4rem 0.9rem;">Modifica</a>
                             <span style="width: 10%;"></span>
                             <form action="#" method="#" class="m-0" style="width: 45%;">
-                                <button type="submit" class="btn btn-reject btn-sm w-100 d-flex align-items-center justify-content-center" style="padding: 0.4rem 0.9rem;">Elimina</button>
+                                <button type="submit"
+                                        class="btn btn-reject btn-sm w-100 d-flex align-items-center justify-content-center"
+                                        style="padding: 0.4rem 0.9rem;">Elimina
+                                </button>
                             </form>
                         </div>
                     </div>

@@ -1,7 +1,7 @@
 <x-layout>
 
-    <div class="container-fluid small-hero hero-base d-flex align-items-center justify-content-center text-center"
-         style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=2070');">
+    <div class="container-fluid small-hero hero-base hero-overlay d-flex align-items-center justify-content-center text-center"
+         style="--hero-bg: url('https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=2070');">
         <div class="row justify-content-center">
             <div class="col-12">
                 <h1 class="display-1">Dashboard Amministratore</h1>
@@ -23,24 +23,24 @@
 
     <div class="container page-section-no-bottom">
         <div class="row justify-content-center">
-            <div class="col-12 mb-6">
+            <div class="col-12 s-mb-6">
                 <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-shield-lock me-2 icon-primary"></i>Richieste per
                     amministratore</h2>
                 <x-requests-table :roleRequests="$adminRequests" role="admin"/>
             </div>
 
-            <div class="col-12 mb-6">
+            <div class="col-12 s-mb-6">
                 <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-check-circle me-2 icon-primary"></i>Richieste per revisore
                 </h2>
                 <x-requests-table :roleRequests="$revisorRequests" role="revisor"/>
             </div>
 
-            <div class="col-12 mb-6">
+            <div class="col-12 s-mb-6">
                 <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-pencil me-2 icon-primary"></i>Richieste per redattore</h2>
                 <x-requests-table :roleRequests="$writerRequests" role="writer"/>
             </div>
 
-            <div class="col-12 mb-6">
+            <div class="col-12 s-mb-6">
                 <h2 class="fs-2 fw-bold mb-4"><i class="bi bi-tags me-2 icon-primary"></i>Tutti i tags</h2>
                 <x-metainfo-table :metaInfos="$tags" metaType="tags"/>
             </div>

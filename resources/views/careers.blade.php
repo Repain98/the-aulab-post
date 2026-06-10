@@ -64,14 +64,14 @@
             </div>
 
             <div class="col-12 col-md-6 px-4 py-4 px-md-5">
-                <div class="mb-6">
+                <div class="s-mb-6">
                     <h2><i class="bi bi-shield-lock me-2 icon-primary"></i> Lavora come <span
                             class="icon-primary">amministratore</span></h2>
                     <p class="mb-0" style="max-width: 38ch">Scegliendo di lavorare come amministratore, ti occuperai di
                         gestire le richieste di lavoro e di aggiungere e modificare le categorie.</p>
                 </div>
 
-                <div class="mb-6">
+                <div class="s-mb-6">
                     <h2><i class="bi bi-check-circle me-2 icon-primary"></i> Lavora come <span
                             class="icon-primary">revisore</span></h2>
                     <p class="mb-0" style="max-width: 38ch">Scegliendo di lavorare come revisore, deciderai se un

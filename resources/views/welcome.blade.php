@@ -25,7 +25,7 @@
         </div>
     @endif
 
-    <section class="container my-6">
+    <section class="container s-my-6">
 
         <h2 class="fs-2 fw-bold mb-4">Ultimi articoli</h2>
 

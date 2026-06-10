@@ -27,6 +27,10 @@ body {
     border-bottom: 1px solid var(--border);
 }
 
+.hero-overlay {
+    background-image: linear-gradient(rgba(15, 17, 21, 0.8), rgba(15, 17, 21, 0.95)), var(--hero-bg);
+}
+
 /* LINK */
 a {
     text-decoration: none;
@@ -50,8 +54,8 @@ a:hover {
     transition: box-shadow 0.3s ease;
 }
 
-.navbar-brand {
-    color: var(--text) !important;
+.custom-navbar .navbar-brand {
+    color: var(--text);
     font-size: 1.5rem;
     letter-spacing: 1px;
 }
@@ -60,8 +64,12 @@ a:hover {
     color: var(--primary);
 }
 
-.nav-link {
-    color: var(--text-muted) !important;
+.custom-navbar .nav-link {
+    color: var(--text-muted);
+}
+
+.custom-navbar .nav-link.active {
+    color: var(--primary);
 }
 
 .nav-center-link {
@@ -87,18 +95,18 @@ a:hover {
     width: 100%;
 }
 
-.nav-link:hover {
-    color: var(--primary) !important;
+.custom-navbar .nav-link:hover {
+    color: var(--primary);
 }
 
-.nav-login-link {
-    color: var(--text) !important;
+.custom-navbar .nav-login-link {
+    color: var(--text);
     padding: 0.5rem 0;
     font-size: 0.95rem;
 }
 
-.nav-login-link:hover {
-    color: var(--primary) !important;
+.custom-navbar .nav-login-link:hover {
+    color: var(--primary);
 }
 
 .nav-item {
@@ -118,12 +126,12 @@ a:hover {
     pointer-events: none;
 }
 
-/* SEARCH INPUT - base shared by expandable (desktop) and normal (mobile) */
+/* INPUT RICERCA */
 input.search-input {
     width: 100%;
     padding: 0.45rem 0.75rem 0.45rem 2.6rem !important;
     border-radius: 100px !important;
-    color: var(--text) !important;
+    color: var(--text);
     font-size: 0.9rem;
     height: 36px;
 }
@@ -138,7 +146,7 @@ input.search-input:focus {
     box-shadow: 0 0 0 3px rgba(77, 163, 255, 0.15) !important;
 }
 
-/* SEARCH EXPANDABLE (DESKTOP) */
+/* RICERCA ESPANDIBILE (DESKTOP) */
 .search-expand {
     position: relative;
     display: flex;
@@ -165,10 +173,7 @@ input.search-input:focus {
     transition: color 0.2s ease;
 }
 
-.search-expand:hover .search-expand-icon {
-    color: var(--primary);
-}
-
+.search-expand:hover .search-expand-icon,
 .search-expand:focus-within .search-expand-icon {
     color: var(--primary);
 }
@@ -188,7 +193,7 @@ input.search-expand-input {
     cursor: text;
 }
 
-/* SEARCH WRAPPER (MOBILE) */
+/* WRAPPER RICERCA (MOBILE) */
 .search-wrapper {
     position: relative;
     display: flex;
@@ -273,6 +278,24 @@ input.nav-search-input {
 .navbar-toggler-icon {
     filter: brightness(0) invert(1);
     opacity: 0.6;
+}
+
+.navbar-mobile-aside {
+    flex: 0 0 45%;
+}
+
+.navbar-mobile-auth-row {
+    width: 75%;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+}
+
+.navbar-mobile-btn {
+    padding: 0.5rem 0.75rem;
+}
+
+.navbar-mobile-name {
+    min-width: 0;
 }
 
 /* HERO */
@@ -541,7 +564,7 @@ a.category-badge:hover {
 .btn-custom:hover {
     background-color: var(--primary-hover);
     transform: translateY(-2px);
-    color: white !important;
+    color: white;
 }
 
 .btn-accept,
@@ -632,19 +655,23 @@ a.category-badge:hover {
     padding: 0.4rem 0.9rem;
 }
 
-/* SECTION SPACING */
+.btn-pad-sm {
+    padding: 0.4rem 0.9rem;
+}
+
+/* SPAZIATURA SEZIONE */
 .page-section {
-    margin-top: 128px !important;
-    margin-bottom: 110px !important;
+    margin-top: 128px;
+    margin-bottom: 110px;
 }
 
 .page-section-no-bottom {
-    margin-top: 128px !important;
-    margin-bottom: 0 !important;
+    margin-top: 128px;
+    margin-bottom: 0;
 }
 
 .mb-section {
-    margin-bottom: 110px !important;
+    margin-bottom: 110px;
 }
 
 .mt-section {
@@ -652,16 +679,16 @@ a.category-badge:hover {
 }
 
 .h-42 {
-    height: 42px !important;
+    height: 42px;
 }
 
-.mb-6 {
-    margin-bottom: 5rem !important;
+.s-mb-6 {
+    margin-bottom: 5rem;
 }
 
-.my-6 {
-    margin-top: 5rem !important;
-    margin-bottom: 5rem !important;
+.s-my-6 {
+    margin-top: 5rem;
+    margin-bottom: 5rem;
 }
 
 /* FORM */
@@ -742,7 +769,7 @@ input[type="file"]::file-selector-button:hover {
     color: white;
 }
 
-/* FIX AUTOFILL */
+/* AUTOFILL */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
@@ -815,7 +842,7 @@ select:-webkit-autofill {
     text-decoration: underline;
 }
 
-/* ICONE */
+/* ICONA */
 .icon-primary {
     color: var(--primary);
 }

@@ -48,7 +48,7 @@
                         @include('components.nav-items', ['itemClass' => 'mx-2'])
                     </ul>
 
-                    <div class="d-flex flex-column align-items-end shrink-0 ms-3" style="flex: 0 0 45%;">
+                    <div class="d-flex flex-column align-items-end shrink-0 ms-3 navbar-mobile-aside">
                         <form action="{{ route('articles.search') }}" method="GET" class="search-wrapper mt-3 w-75">
                             <i class="bi bi-search search-icon"></i>
                             <input class="form-control search-input nav-search-input" type="search" name="q"
@@ -56,24 +56,20 @@
                         </form>
 
                         @guest
-                            <div class="d-flex flex-row align-items-center"
-                                 style="width:75%;margin-top:1rem;font-size:0.95rem;">
+                            <div class="d-flex flex-row align-items-center navbar-mobile-auth-row">
                                 <a href="{{ route('login') }}"
                                    class="nav-link nav-login-link fw-semibold py-1">Accedi</a>
-                                <a href="{{ route('register') }}" class="btn btn-custom ms-auto"
-                                   style="padding:0.5rem 0.75rem;">Registrati</a>
+                                <a href="{{ route('register') }}" class="btn btn-custom ms-auto navbar-mobile-btn">Registrati</a>
                             </div>
                         @endguest
 
                         @auth
-                            <div class="d-flex flex-row align-items-center"
-                                 style="width:75%;margin-top:1rem;font-size:0.95rem;">
-                                <span class="nav-link nav-login-link fw-semibold text-truncate py-1"
-                                      style="min-width:0;">{{ Auth::user()->name }}</span>
+                            <div class="d-flex flex-row align-items-center navbar-mobile-auth-row">
+                                <span class="nav-link nav-login-link fw-semibold text-truncate py-1 navbar-mobile-name">{{ Auth::user()->name }}</span>
                                 <form action="{{ route('logout') }}" method="POST"
                                       class="d-inline ms-auto shrink-0">
                                     @csrf
-                                    <button class="btn btn-outline-light fw-semibold" style="padding:0.5rem 0.75rem;">
+                                    <button class="btn btn-outline-light fw-semibold navbar-mobile-btn">
                                         Logout
                                     </button>
                                 </form>

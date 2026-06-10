@@ -81,7 +81,7 @@ class ArticleController extends Controller implements HasMiddleware
         }
 
         $request->validate([
-            'title' => 'required|min:5|unique:articles,title,' . $article->id,
+            'title' => 'required|min:5|unique:articles,title,'.$article->id,
             'subtitle' => 'required|min:5',
             'body' => 'required|min:10',
             'image' => 'image|mimes:jpeg,png,webp|max:2048',
@@ -94,6 +94,8 @@ class ArticleController extends Controller implements HasMiddleware
             'subtitle' => $request->subtitle,
             'body' => $request->body,
             'category_id' => $request->category,
+            'is_accepted' => null,
+            'published_at' => null,
         ]);
 
         if ($request->image) {
@@ -176,6 +178,8 @@ class ArticleController extends Controller implements HasMiddleware
         }
 
         $article->tags()->detach();
+
+        Storage::disk('public')->delete($article->image);
 
         $article->delete();
 

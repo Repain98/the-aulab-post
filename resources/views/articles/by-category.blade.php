@@ -2,8 +2,8 @@
 
     @php $heroImage = $heroImages[$category->name] ?? $heroImages['Tech']; @endphp
 
-    <div class="container-fluid small-hero hero-base d-flex align-items-center justify-content-center text-center"
-         style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('{{ $heroImage }}');">
+    <div class="container-fluid small-hero hero-base hero-overlay d-flex align-items-center justify-content-center text-center"
+         style="--hero-bg: url('{{ $heroImage }}');">
         <div class="row justify-content-center">
             <div class="col-12">
                 <h1 class="display-1 text-capitalize">{{ $category->name }}</h1>

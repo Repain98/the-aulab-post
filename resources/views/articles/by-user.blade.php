@@ -1,7 +1,7 @@
 <x-layout>
 
-    <div class="container-fluid small-hero hero-base d-flex align-items-center justify-content-center text-center"
-         style="background-image:linear-gradient(rgba(15,17,21,0.78), rgba(15,17,21,0.95)), url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=2070');">
+    <div class="container-fluid small-hero hero-base hero-overlay d-flex align-items-center justify-content-center text-center"
+         style="--hero-bg: url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=2070');">
         <div class="row justify-content-center">
             <div class="col-12">
 

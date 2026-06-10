@@ -8,8 +8,8 @@
 
     @php $heroImage = $heroImages[$article->category?->name] ?? $heroImages['Tech']; @endphp
 
-    <header class="small-hero hero-base d-flex align-items-center justify-content-center text-center"
-            style="background-image:linear-gradient(rgba(15,17,21,0.8), rgba(15,17,21,0.95)), url('{{ $heroImage }}');">
+    <header class="small-hero hero-base hero-overlay d-flex align-items-center justify-content-center text-center"
+            style="--hero-bg: url('{{ $heroImage }}');">
         <div class="container">
             <div class="row justify-content-center text-center">
                 <div class="col-12 col-lg-8">

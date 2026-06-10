@@ -51,11 +51,8 @@
   <br><br>
   EXTRA:
 - Richiamare i tags nei metadati della pagina di dettaglio
-  <br><br>
 
-## Prossime Funzionalità
-
-### User Story 6 — Writer Dashboard  `(in sviluppo)`
+### User Story 6 — Writer Dashboard
 
 - Creazione di una dashboard dedicata ai writer
 - Permettere solo al writer specifico la modifica di un articolo
@@ -65,8 +62,11 @@
 - Se l'articolo viene modificato, deve ritornare alla revisione
 - Se l’immagine di un articolo viene modificata, cancellare la vecchia immagine dallo Storage
 - Quando l’articolo viene cancellato, cancellare anche l’immagine dallo Storage
+  <br><br>
 
-### EXTRA - User Story 7 — Slug e Tempo di Lettura
+## Prossime Funzionalità
+
+### EXTRA - User Story 7 — Slug e Tempo di Lettura `(in sviluppo)`
 
 - Slug del titolo nell’uri della pagina di dettaglio
 - Calcolo dei minuti di lettura dell’articolo

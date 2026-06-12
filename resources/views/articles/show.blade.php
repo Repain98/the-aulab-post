@@ -43,9 +43,9 @@
         <div class="row justify-content-center">
             <div class="col-12">
 
-                <div class="row g-5 align-items-start">
+                <div class="row g-5">
 
-                    <div class="col-12 col-lg-7">
+                    <div class="col-12 col-lg-7 d-flex align-items-center">
                         <img src="{{ Storage::url($article->image) }}" class="article-show-image"
                              alt="Immagine dell'articolo: {{ $article->title }}">
                     </div>
@@ -55,7 +55,7 @@
                             <div class="article-text">{{ $article->body }}</div>
 
                             @if ($article->tags->isNotEmpty())
-                                <div class="mt-4 pt-3 border-top border-secondary">
+                                <div class="mt-4">
                                     @foreach($article->tags as $tag)
                                         <span class="tag-badge">#{{ $tag->name }}</span>
                                     @endforeach

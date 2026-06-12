@@ -2,7 +2,7 @@
     $links = [
         ['route' => 'homepage', 'label' => 'Home', 'show' => 'always'],
         ['route' => 'articles.index', 'label' => 'Articoli', 'show' => 'always'],
-        ['route' => 'articles.create', 'label' => 'Scrivi', 'show' => 'auth_writer_admin'],
+        ['route' => 'articles.create', 'label' => 'Scrivi', 'show' => 'auth_writer'],
         ['route' => 'admin.dashboard', 'label' => 'Dashboard', 'show' => 'auth_admin'],
         ['route' => 'revisor.dashboard', 'label' => 'Dashboard', 'show' => 'auth_revisor'],
         ['route' => 'careers', 'label' => 'Lavora con noi', 'show' => 'guest_norole'],
@@ -14,7 +14,6 @@
     @php
         $show = match ($link['show']) {
             'always' => true,
-            'auth_writer_admin' => Auth::check() && (Auth::user()->is_writer || Auth::user()->is_admin),
             'auth_admin' => Auth::check() && Auth::user()->is_admin,
             'auth_revisor' => Auth::check() && Auth::user()->is_revisor,
             'auth_writer' => Auth::check() && Auth::user()->is_writer,

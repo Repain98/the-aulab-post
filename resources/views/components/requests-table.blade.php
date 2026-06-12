@@ -26,7 +26,7 @@
                         <form action="{{ route($routes[$role], $user) }}" method="post">
                             @csrf
                             @method('patch')
-                            <button class="btn btn-accept btn-sm">Attiva {{ $labels[$role] }}</button>
+                            <button class="btn btn-accept btn-sm px-2" style="width: 11rem">Attiva {{ $labels[$role] }}</button>
                         </form>
                     @endif
                 </td>

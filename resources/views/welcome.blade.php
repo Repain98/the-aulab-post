@@ -15,13 +15,13 @@
 
     @if(session('message'))
         <div class="container mt-4">
-            <div class="alert alert-success">{{ session('message') }}</div>
+            <div class="alert alert-success text-center">{{ session('message') }}</div>
         </div>
     @endif
 
     @if (session('alert'))
         <div class="container mt-4">
-            <div class="alert alert-danger">{{ session('alert') }}</div>
+            <div class="alert alert-danger text-center">{{ session('alert') }}</div>
         </div>
     @endif
 
@@ -54,7 +54,7 @@
 
                             <p class="article-subtitle">{{ $article->subtitle }}</p>
 
-                            <p class="my-0">
+                            <p class="mt-1 mb-5 text-truncate" style="color: var(--text-muted)">
                                 @foreach($article->tags as $tag)
                                     <span class="tag-badge">#{{ $tag->name }}</span>
                                 @endforeach
@@ -62,12 +62,12 @@
 
                             <div class="mt-auto d-flex justify-content-between align-items-center">
 
-                                <p class="article-meta d-flex align-items-center flex-wrap mb-0">
+                                <div class="article-meta d-flex align-items-center flex-wrap">
                                     <span>{{ ($article->published_at ?? $article->created_at)->format('d/m/Y') }}</span>
                                     <span class="article-meta-sep">•</span>
                                     <a href="{{ route('articles.byUser', $article->user) }}"
                                        class="text-light">{{ $article->user?->name ?? 'Anonimo' }}</a>
-                                </p>
+                                </div>
 
                                 <a href="{{ route('articles.show', $article) }}" class="btn btn-custom">Leggi</a>
                             </div>

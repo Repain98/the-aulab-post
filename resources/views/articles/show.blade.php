@@ -15,10 +15,14 @@
                 <div class="col-12 col-lg-8">
 
                     @if ($article->category)
-                        <a href="{{ route('articles.byCategory', $article->category) }}"
-                           class="category-badge text-capitalize mb-4 d-inline-block">
-                            {{ $article->category->name }}
-                        </a>
+                        <div class="d-flex align-items-center justify-content-center gap-3 mb-4">
+                            <a href="{{ route('articles.byCategory', $article->category) }}"
+                               class="category-badge text-capitalize d-inline-block">
+                                {{ $article->category->name }}
+                            </a>
+                            <span class="article-meta-sep">•</span>
+                            <span class="small text-muted-custom">{{ $article->readDuration() }} min lettura</span>
+                        </div>
 
                         <h1 class="hero-title fs-1 mb-4">{{ $article->title }}</h1>
 

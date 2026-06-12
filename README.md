@@ -62,11 +62,8 @@
 - Se l'articolo viene modificato, deve ritornare alla revisione
 - Se l’immagine di un articolo viene modificata, cancellare la vecchia immagine dallo Storage
 - Quando l’articolo viene cancellato, cancellare anche l’immagine dallo Storage
-  <br><br>
 
-## Prossime Funzionalità
-
-### EXTRA - User Story 7 — Slug e Tempo di Lettura `(in sviluppo)`
+### EXTRA - User Story 7 — Slug e Tempo di Lettura
 
 - Slug del titolo nell’uri della pagina di dettaglio
 - Calcolo dei minuti di lettura dell’articolo
@@ -77,23 +74,3 @@
 - **Frontend:** Bootstrap 5, Bootstrap Icons, Vite
 - **Backend:** PHP 8.3+, Laravel 13, Laravel Fortify
 - **Database:** MySQL
-  <br><br>
-
-## Installazione
-
-```bash
-git clone <repository>
-cd The-Aulab-Post
-composer install
-npm install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate --seed
-php artisan serve
-```
-
-In un secondo terminale:
-
-```bash
-npm run dev
-```

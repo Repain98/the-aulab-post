@@ -14,8 +14,10 @@ class AdminController extends Controller
         $adminRequests = User::where('is_admin', null)->get();
         $revisorRequests = User::where('is_revisor', null)->get();
         $writerRequests = User::where('is_writer', null)->get();
+        $categories = Category::withCount('articles')->get();
+        $tags = Tag::withCount('articles')->get();
 
-        return view('admin.dashboard', compact('adminRequests', 'revisorRequests', 'writerRequests'));
+        return view('admin.dashboard', compact('adminRequests', 'revisorRequests', 'writerRequests', 'categories', 'tags'));
     }
 
     public function setAdmin(User $user)
@@ -54,9 +56,7 @@ class AdminController extends Controller
 
     public function deleteTag(Tag $tag)
     {
-        foreach ($tag->articles as $article) {
-            $article->tags()->detach($tag);
-        }
+        $tag->articles()->detach();
         $tag->delete();
 
         return redirect()->back()->with('message', 'Tag eliminato correttamente');

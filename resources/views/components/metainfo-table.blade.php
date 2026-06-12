@@ -17,7 +17,7 @@
             <tr>
                 <th scope="row">{{ $metaInfo->id }}</th>
                 <td>{{ $metaInfo->name }}</td>
-                <td>{{ count($metaInfo->articles) }}</td>
+                <td>{{ $metaInfo->articles_count }}</td>
 
                 @if ($metaType == 'tags')
                     <td>

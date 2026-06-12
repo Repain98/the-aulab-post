@@ -65,7 +65,7 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function edit(Article $article)
     {
-        if (Auth::user()->id == $article->user_id) {
+        if (Auth::user()->id === $article->user_id) {
             return view('articles.edit', compact('article'));
         }
 
@@ -107,20 +107,18 @@ class ArticleController extends Controller implements HasMiddleware
             ]);
         }
 
-        $tags = explode(',', $request->tags);
+        if ($request->has('tags')) {
+            $tagNames = array_filter(array_map('trim', explode(',', $request->tags ?? '')));
 
-        foreach ($tags as $i => $tag) {
-            $tags[$i] = trim($tag);
+            $newTags = [];
+
+            foreach ($tagNames as $name) {
+                $newTag = Tag::updateOrCreate(['name' => strtolower($name)]);
+                $newTags[] = $newTag->id;
+            }
+
+            $article->tags()->sync($newTags);
         }
-
-        $newTags = [];
-
-        foreach ($tags as $tag) {
-            $newTag = Tag::updateOrCreate(['name' => strtolower($tag)]);
-            $newTags[] = $newTag->id;
-        }
-
-        $article->tags()->sync($newTags);
 
         return redirect(route('writer.dashboard'))->with('message', 'Articolo modificato con successo');
     }
@@ -166,9 +164,7 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function create()
     {
-        $categories = Category::all();
-
-        return view('articles.create', compact('categories'));
+        return view('articles.create');
     }
 
     /**

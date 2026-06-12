@@ -41,6 +41,13 @@ class Article extends Model
         return 'slug';
     }
 
+    public function readDuration()
+    {
+        $totalWords = str_word_count($this->body ?? '', 0, 'àèéìòùÀÈÉÌÒÙ');
+        $minutesToRead = round($totalWords / 200);
+        return max(1, intval($minutesToRead));
+    }
+
     protected function casts(): array
     {
         return [

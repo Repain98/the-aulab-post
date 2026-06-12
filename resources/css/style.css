@@ -417,7 +417,7 @@ input.nav-search-input {
 }
 
 .article-card .card-body {
-    padding: 1.25rem !important;
+    padding: 1.25rem;
 }
 
 .article-card:hover {
@@ -747,37 +747,6 @@ label {
     font-weight: 600;
 }
 
-input[type="file"].form-control {
-    background-color: var(--surface-light) !important;
-    border: 1px solid var(--border) !important;
-    color: var(--placeholder) !important;
-    padding: 0.6rem;
-}
-
-input[type="file"].form-control:hover {
-    background-color: var(--surface-light) !important;
-    border-color: var(--border) !important;
-    box-shadow: none !important;
-    cursor: default;
-}
-
-input[type="file"]::file-selector-button {
-    background-color: var(--surface) !important;
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 0.6rem 1rem;
-    border-radius: 10px;
-    margin-right: 1rem;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-input[type="file"]::file-selector-button:hover {
-    background-color: var(--primary);
-    border-color: var(--primary);
-    color: white;
-}
-
 /* AUTOFILL */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
@@ -854,6 +823,10 @@ select:-webkit-autofill {
 /* ICONA */
 .icon-primary {
     color: var(--primary);
+}
+
+.text-muted-custom {
+    color: var(--text-muted);
 }
 
 /* LINK CON CLASSE */

@@ -13,7 +13,7 @@ class CareerRequestMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $info;
+    public array $info;
 
     /**
      * Create a new message instance.

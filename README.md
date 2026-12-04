@@ -28,7 +28,7 @@ Per eseguire il progetto in locale, segui questi passaggi:
 
 1. **Clona il repository:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/Repain98/the-aulab-post
    cd the-aulab-post
    ```
 
